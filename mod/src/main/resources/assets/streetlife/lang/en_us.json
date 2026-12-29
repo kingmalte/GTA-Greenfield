@@ -110,7 +110,7 @@
   "streetlife.map.play": "Play Greenfield Stories",
   "streetlife.map.title": "The Greenfield map",
   "streetlife.map.text": "This modpack plays on the map Greenfield v0.5.4. It belongs to the Greenfield team and may not be shipped with the pack. Download it for free at greenfieldmc.net, then choose the ZIP file or simply drop it on this window. The world and its resource pack are set up for you.",
-  "streetlife.map.site": "Download the map (greenfieldmc.net)",
+  "streetlife.map.site": "Download the map",
   "streetlife.map.choose": "Choose the ZIP file ...",
   "streetlife.map.problem.not_zip": "That is not a ZIP file. Download Greenfield_v0.5.4.zip and do not unpack it.",
   "streetlife.map.problem.no_world": "There is no world in this ZIP file.",

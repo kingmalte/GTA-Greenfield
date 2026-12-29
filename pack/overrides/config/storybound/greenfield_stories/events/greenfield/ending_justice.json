@@ -13,6 +13,10 @@
   "once": "party",
   "actions": [
     {
+      "type": "wait",
+      "seconds": 5
+    },
+    {
       "type": "play_scene",
       "scene": "greenfield:ending_justice"
     },

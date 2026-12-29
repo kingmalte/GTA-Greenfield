@@ -1,4 +1,5 @@
 version:3955
+lang:de_de
 tutorialStep:none
 joinedFirstServer:true
 key_key.swapOffhand:key.keyboard.unknown

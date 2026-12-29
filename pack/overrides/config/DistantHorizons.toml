@@ -1,0 +1,8 @@
+_version = 6
+
+[common.logging.warning]
+	showGarbageCollectorWarning = false
+
+[client.advanced.autoUpdater]
+	enableAutoUpdater = false
+	enableSilentUpdates = false

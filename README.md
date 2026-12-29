@@ -4,7 +4,7 @@ Ein Modpack im GTA-Stil für **Minecraft 1.21.1 (NeoForge)** auf der Karte [Gree
 
 Dein Bruder Danny ist tot, die Polizei nennt es einen Unfall. Du steigst in Greenfield aus dem Flugzeug, mit einem Handy, etwas Geld und seinem letzten Brief.
 
-- **Story:** 19 Hauptmissionen in 4 Akten mit zwei Enden, dazu Rennen, Lieferungen, Auftragsziele und versteckte Tonbänder. Deutsch und Englisch.
+- **Story:** 19 Hauptmissionen in 4 Akten mit zwei Enden, dazu Rennen, Lieferungen, Auftragsziele und versteckte Tonbänder. Deutsch und Englisch, je nach Spracheinstellung (voreingestellt ist Deutsch).
 - **Polizei:** 1 bis 5 Sterne. Zeugen melden Verbrechen, bei einem Stern wird verhaftet, ab zwei geschossen, ab vier kommt SWAT.
 - **Autos:** elf Modelle zum Klauen, Kaufen, Reparieren und Umlackieren, Verkehr auf den Straßen, Karosserieschäden, Explosionen.
 - **Waffen:** aus [TaCZ](https://modrinth.com/mod/timeless-and-classics-zero), gekauft in Waffenläden mit dem Geld der Stadt.
@@ -13,13 +13,13 @@ Dein Bruder Danny ist tot, die Polizei nennt es einen Unfall. Du steigst in Gree
 ## Installieren
 
 1. **Modpack:** `Greenfield-Stories-<Version>.mrpack` in der Modrinth App, in Prism Launcher oder ATLauncher importieren. Empfohlen sind 6 GB Arbeitsspeicher.
-2. **Storybound:** die Datei `storybound-0.3.0.jar` von [github.com/dzenthai/storybound](https://github.com/dzenthai/storybound) in den Ordner `mods` der Instanz legen. Ohne sie funktioniert die Stadt, aber es gibt keine Story.
+2. **Storybound 0.3.0:** die JAR-Datei in den Ordner `mods` der Instanz legen. Ohne sie funktioniert die Stadt, aber es gibt keine Story. Das Projekt liegt auf [github.com/dzenthai/storybound](https://github.com/dzenthai/storybound). Stand Dezember 2026 gibt es dort noch kein fertiges Release, die offizielle Datei bekommst du dann vom Autor.
 3. **Karte:** Spiel starten und im Hauptmenü auf **Greenfield-Karte einrichten** klicken. Der Knopf führt zur Download-Seite des Greenfield-Teams. Die heruntergeladene ZIP-Datei wählst du dort aus oder ziehst sie ins Fenster, der Rest geht automatisch.
 4. Im Hauptmenü auf **Greenfield Stories spielen** klicken.
 
 Die Karte stammt aus Minecraft 1.17. Fragt Minecraft beim ersten Öffnen nach einer Sicherung, kannst du sie überspringen, solange du die ZIP-Datei behältst.
 
-**Warum sind Karte und Storybound nicht dabei?** Die Karte darf nur das Greenfield-Team verteilen. Storybound steht nicht auf Modrinth, deshalb kann der Launcher es nicht selbst laden. Unverändert beilegen ist erlaubt, siehe [Bauen](#bauen).
+**Warum sind Karte und Storybound nicht dabei?** Die Karte darf nur das Greenfield-Team verteilen. Von Storybound darf nur die veröffentlichte Originaldatei beiliegen, und eine öffentliche Download-Adresse für den Launcher gibt es noch nicht. Mit der Originaldatei lässt sich ein Pack bauen, das alles enthält, siehe [Bauen](#bauen).
 
 ## Steuerung
 

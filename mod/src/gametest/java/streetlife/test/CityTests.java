@@ -197,8 +197,8 @@ public final class CityTests {
     public static void ordersSpawnAndClear(GameTestHelper h) {
         ServerPlayer p = player(h, 10, 10);
         Vec3 at = h.absoluteVec(new Vec3(24, 2, 24));
-        command(h, "streetlife order t1_gang squad gangster 3 \"glock_17,-\" \"gang_1,gang_2\" %s %s %s 4 15".formatted(at.x, at.y, at.z));
-        command(h, "streetlife order t1_car delivery muscle %s %s %s 90 %s %s %s 6".formatted(at.x, at.y, at.z + 10, at.x, at.y, at.z + 12));
+        command(h, String.format(java.util.Locale.ROOT, "streetlife order t1_gang squad gangster 3 \"glock_17,-\" \"gang_1,gang_2\" %.2f %.2f %.2f 4 15", at.x, at.y, at.z));
+        command(h, String.format(java.util.Locale.ROOT, "streetlife order t1_car delivery muscle %.2f %.2f %.2f 90 %.2f %.2f %.2f 6", at.x, at.y, at.z + 10, at.x, at.y, at.z + 12));
         WorldState w = WorldState.of(h.getLevel().getServer());
         h.assertTrue(w.orders.size() == 2, "orders " + w.orders.keySet());
         h.runAfterDelay(15, () -> {
@@ -222,8 +222,8 @@ public final class CityTests {
         player(h, 10, 10);
         Vec3 at = h.absoluteVec(new Vec3(10, 2, 10));
         WorldState w = WorldState.of(h.getLevel().getServer());
-        command(h, "streetlife order t2_zone hold %s %s %s 5 3 test".formatted(at.x, at.y, at.z));
-        command(h, "streetlife order t2_far hold %s %s %s 5 3 test".formatted(at.x + 500, at.y, at.z));
+        command(h, String.format(java.util.Locale.ROOT, "streetlife order t2_zone hold %.2f %.2f %.2f 5 3 test", at.x, at.y, at.z));
+        command(h, String.format(java.util.Locale.ROOT, "streetlife order t2_far hold %.2f %.2f %.2f 5 3 test", at.x + 500, at.y, at.z));
         h.runAfterDelay(30, () -> h.assertTrue(w.orders.containsKey("t2_zone"), "too early"));
         h.runAfterDelay(80, () -> {
             h.assertFalse(w.orders.containsKey("t2_zone"), "held for three seconds");

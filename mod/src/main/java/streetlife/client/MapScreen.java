@@ -45,10 +45,11 @@ public final class MapScreen extends Screen {
         Minecraft mc = Minecraft.getInstance();
         String world = MapInstall.installed(mc.gameDirectory.toPath());
         Component text = Component.translatable(world == null ? "streetlife.map.get" : "streetlife.map.play");
+        int top = e.getListenersList().stream().filter(w -> w instanceof Button b && b.getWidth() >= 190).mapToInt(w -> ((Button) w).getY()).min().orElse(s.height / 4 + 48);
         e.addListener(Button.builder(text, b -> {
             if (world == null) mc.setScreen(new MapScreen(s));
             else mc.createWorldOpenFlows().openWorld(world, () -> mc.setScreen(s));
-        }).bounds(s.width / 2 - 100, s.height / 4 + 48 - 24, 200, 20).build());
+        }).bounds(s.width / 2 - 100, top - 24, 200, 20).build());
     }
 
     @Override

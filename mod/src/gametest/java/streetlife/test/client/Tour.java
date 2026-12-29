@@ -28,6 +28,7 @@ final class Tour {
     private static List<String> steps;
     private static int at, wait = 60, patience, choice;
     private static boolean talked;
+    private static String aim = "/say nobody to look at";
 
     private Tour() {}
 
@@ -41,8 +42,8 @@ final class Tour {
             if (patience == 0 && !talked) Streetlife.LOG.info("tour: {}", s);
             String[] w = s.split(" ");
             if (s.startsWith("/")) {
-                var server = mc.getSingleplayerServer();
-                server.execute(() -> server.getCommands().performPrefixedCommand(server.getPlayerList().getPlayers().getFirst().createCommandSourceStack().withPermission(4), s));
+                if (s.contains(" facing entity ")) aim = s;
+                command(mc, s);
             }
             else switch (w[0]) {
                 case "wait" -> wait = Integer.parseInt(w[1]);
@@ -93,7 +94,9 @@ final class Tour {
                         talked = false;
                         patience = choice = 0;
                     } else {
-                        if (!open && !talked && patience % 8 == 0)
+                        // Whoever it is may have come only now: turn to them once more.
+                        if (!open && !talked && patience % 8 == 0) command(mc, aim);
+                        if (!open && !talked && patience % 8 == 3)
                             java.util.Arrays.stream(mc.options.keyMappings).filter(m -> m.getName().equals("key.storybound.talk")).findFirst().ifPresent(m -> KeyMapping.click(m.getKey()));
                         if (open) {
                             talked = true;
@@ -113,6 +116,11 @@ final class Tour {
                 default -> throw new IllegalArgumentException(s);
             }
         }
+    }
+
+    private static void command(Minecraft mc, String line) {
+        var server = mc.getSingleplayerServer();
+        server.execute(() -> server.getCommands().performPrefixedCommand(server.getPlayerList().getPlayers().getFirst().createCommandSourceStack().withPermission(4), line));
     }
 
     /** The quest's stage while it is active, else its state. */

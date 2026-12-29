@@ -745,7 +745,7 @@ S.mission('m19', ('Für Danny', 'For Danny'),
 
 for name, reward in (('ending_justice', [pay(15000), own('sports')]), ('ending_money', [pay(250000), own('limo')])):
     S.put('events', name, {'trigger': {'type': 'quest_state_changed', 'quest': rid('m18'), 'state': 'completed'}, 'conditions': has_flag(name), 'once': 'party',
-                           'actions': [{'type': 'play_scene', 'scene': rid(name)}, *reward]})
+                           'actions': [{'type': 'wait', 'seconds': 5}, {'type': 'play_scene', 'scene': rid(name)}, *reward]})
 
 # ---------------------------------------------------------------- side jobs
 
