@@ -1,0 +1,15 @@
+{
+  "name": "greenfield.quest.side/hit_springfield.s0.w0",
+  "target": {
+    "pos": [
+      -2186,
+      69,
+      -1375
+    ]
+  },
+  "quest": "greenfield:side/hit_springfield",
+  "stage": "s0",
+  "radius": 20,
+  "color": "#E05A47",
+  "marker": "event"
+}

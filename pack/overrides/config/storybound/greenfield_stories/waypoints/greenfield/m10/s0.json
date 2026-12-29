@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.hale",
+  "target": {
+    "pos": [
+      4700.5,
+      74,
+      1030.5
+    ]
+  },
+  "quest": "greenfield:m10",
+  "stage": "s0"
+}

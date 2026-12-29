@@ -1,0 +1,39 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_priest"
+  },
+  "display_name": "greenfield.npc.priest",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m02/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m02",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m19/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m19",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:priest"
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:priest",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.mack",
+  "target": {
+    "pos": [
+      3004.5,
+      69,
+      296.5
+    ]
+  },
+  "quest": "greenfield:m03",
+  "stage": "s0"
+}

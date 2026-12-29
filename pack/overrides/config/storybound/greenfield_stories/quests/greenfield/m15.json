@@ -1,0 +1,172 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 5,
+  "title": "greenfield.quest.m15.title",
+  "text": {
+    "active": "greenfield.quest.m15.active",
+    "completed": "greenfield.quest.m15.completed",
+    "failed": "greenfield.quest.m15.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -1029,
+                69,
+                1264
+              ],
+              "radius": 40
+            }
+          },
+          "text": "greenfield.quest.m15.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "give_item",
+          "item": "streetlife:medkit",
+          "count": 3
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m15/s0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m15/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m15_s1_a"
+          },
+          "text": "greenfield.quest.m15.s1.o0"
+        },
+        {
+          "id": "o1",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m15_s1_b"
+          },
+          "text": "greenfield.quest.m15.s1.o1"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m15_s1_a squad gangster 5 \"ak47,scar_l,m870\" \"syndicate_1,syndicate_2\" -1040 69 1264 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife order m15_s1_b squad gangster 1 \"m249\" \"viktor\" -1024 69 1264 1 160"
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m15/s1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m15/s1a",
+        "greenfield:m15/s1b"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m14",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m15",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m15_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m15_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 4
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:phone",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 1.6
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:call/m15/after"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 10000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m15.passed",
+    "failed": "greenfield.quest.m15.lost"
+  }
+}

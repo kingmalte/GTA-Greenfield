@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.m17.s3.w1",
+  "target": {
+    "nearest": {
+      "type": "streetlife:car",
+      "tag": "m17_target"
+    },
+    "range": 200
+  },
+  "quest": "greenfield:m17",
+  "stage": "s3",
+  "color": "#E05A47"
+}

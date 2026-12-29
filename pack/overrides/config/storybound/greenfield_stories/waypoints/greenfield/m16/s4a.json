@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.m16.s4.w0",
+  "target": {
+    "pos": [
+      -2284,
+      69,
+      -124
+    ]
+  },
+  "quest": "greenfield:m16",
+  "stage": "s4",
+  "color": "#7FD67A"
+}

@@ -1,0 +1,17 @@
+{
+  "participants": {
+    "yuki": {
+      "type": "bound",
+      "name": "greenfield.npc.yuki"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.yuki_before.n0",
+      "next": "@end"
+    }
+  }
+}

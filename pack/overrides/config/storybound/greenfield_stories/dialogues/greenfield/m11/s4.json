@@ -1,0 +1,41 @@
+{
+  "participants": {
+    "rosa": {
+      "type": "bound",
+      "name": "greenfield.npc.rosa"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m11.s4.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m11.s4.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m11.s4.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m11.s4.n3",
+      "next": "n4"
+    },
+    "n4": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m11.s4.n4",
+      "next": "@end"
+    }
+  }
+}

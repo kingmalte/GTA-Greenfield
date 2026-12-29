@@ -1,0 +1,73 @@
+{
+  "category": "contract",
+  "scope": "party",
+  "difficulty": 5,
+  "title": "greenfield.quest.side/hit_gamma.title",
+  "text": {
+    "active": "greenfield.quest.side/hit_gamma.active",
+    "completed": "greenfield.quest.side/hit_gamma.completed",
+    "failed": "greenfield.quest.side/hit_gamma.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/side_hit_gamma_s0_a"
+          },
+          "text": "greenfield.quest.side/hit_gamma.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_hit_gamma_s0_a squad gangster 9 \"ak47,m4a1,m870\" \"syndicate_1,syndicate_2\" -1029 69 1264 10"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/hit_gamma/s0a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_gamma_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_gamma_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 4000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/hit_gamma.passed",
+    "failed": "greenfield.quest.side/hit_gamma.lost"
+  },
+  "repeatable": true
+}

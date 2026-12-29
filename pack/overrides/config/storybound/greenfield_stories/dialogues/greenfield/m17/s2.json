@@ -1,0 +1,44 @@
+{
+  "participants": {
+    "yuki_free": {
+      "type": "bound",
+      "name": "greenfield.npc.yuki_free"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "done": {
+      "type": "end",
+      "actions": [
+        {
+          "type": "run_command",
+          "command": "kill @e[type=streetlife:npc,tag=npc_yuki_free]"
+        }
+      ]
+    },
+    "n0": {
+      "type": "line",
+      "speaker": "yuki_free",
+      "text": "greenfield.dialogue.m17.s2.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m17.s2.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "yuki_free",
+      "text": "greenfield.dialogue.m17.s2.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "yuki_free",
+      "text": "greenfield.dialogue.m17.s2.n3",
+      "next": "done"
+    }
+  }
+}

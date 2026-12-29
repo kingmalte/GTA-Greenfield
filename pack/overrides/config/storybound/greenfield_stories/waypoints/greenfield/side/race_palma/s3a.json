@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.side/race_palma.s3.w0",
+  "target": {
+    "pos": [
+      4918,
+      72,
+      936
+    ]
+  },
+  "quest": "greenfield:side/race_palma",
+  "stage": "s3",
+  "color": "#F2B632"
+}

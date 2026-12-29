@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.yuki",
+  "target": {
+    "pos": [
+      2250.5,
+      69,
+      -453.5
+    ]
+  },
+  "quest": "greenfield:m07",
+  "stage": "s0"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.side/parcel_airport.s0.w0",
+  "target": {
+    "pos": [
+      3369,
+      78,
+      -1685
+    ]
+  },
+  "quest": "greenfield:side/parcel_airport",
+  "stage": "s0"
+}

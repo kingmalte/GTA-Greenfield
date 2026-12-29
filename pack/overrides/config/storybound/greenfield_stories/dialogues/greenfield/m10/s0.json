@@ -1,0 +1,62 @@
+{
+  "participants": {
+    "hale": {
+      "type": "bound",
+      "name": "greenfield.npc.hale"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m10.s0.n0",
+      "next": "n1"
+    },
+    "n1_0_0": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m10.s0.n1_0_0",
+      "next": "n2"
+    },
+    "n1_1_0": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m10.s0.n1_1_0",
+      "next": "n2"
+    },
+    "n1": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.m10.s0.n1.o0",
+          "next": "n1_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.m10.s0.n1.o1",
+          "next": "n1_1_0"
+        }
+      ]
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m10.s0.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m10.s0.n3",
+      "next": "n4"
+    },
+    "n4": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m10.s0.n4",
+      "next": "@end"
+    }
+  }
+}

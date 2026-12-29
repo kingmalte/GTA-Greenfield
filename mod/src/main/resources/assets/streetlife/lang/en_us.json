@@ -105,5 +105,16 @@
   "streetlife.phone.jobs": "Jobs",
   "streetlife.phone.jobs.call": "Manage your job",
   "streetlife.phone.jobs.detail": "Try again or call it off",
-  "subtitles.streetlife.passed": "Job done"
+  "subtitles.streetlife.passed": "Job done",
+  "streetlife.map.get": "Set up the Greenfield map",
+  "streetlife.map.play": "Play Greenfield Stories",
+  "streetlife.map.title": "The Greenfield map",
+  "streetlife.map.text": "This modpack plays on the map Greenfield v0.5.4. It belongs to the Greenfield team and may not be shipped with the pack. Download it for free at greenfieldmc.net, then choose the ZIP file or simply drop it on this window. The world and its resource pack are set up for you.",
+  "streetlife.map.site": "Download the map (greenfieldmc.net)",
+  "streetlife.map.choose": "Choose the ZIP file ...",
+  "streetlife.map.problem.not_zip": "That is not a ZIP file. Download Greenfield_v0.5.4.zip and do not unpack it.",
+  "streetlife.map.problem.no_world": "There is no world in this ZIP file.",
+  "streetlife.map.problem.space": "There is not enough space on the disk.",
+  "streetlife.map.problem.broken": "The ZIP file is damaged. Download it again.",
+  "streetlife.map.problem.other": "That did not work: %s"
 }

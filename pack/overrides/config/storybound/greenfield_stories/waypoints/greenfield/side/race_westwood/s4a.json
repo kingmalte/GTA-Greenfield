@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.side/race_westwood.s4.w0",
+  "target": {
+    "pos": [
+      -2799,
+      69,
+      -213
+    ]
+  },
+  "quest": "greenfield:side/race_westwood",
+  "stage": "s4",
+  "color": "#F2B632"
+}

@@ -1,0 +1,36 @@
+{
+  "participants": {
+    "rosa": {
+      "type": "virtual",
+      "name": "greenfield.npc.rosa",
+      "portrait": "streetlife:textures/portrait/rosa.png"
+    },
+    "yuki": {
+      "type": "virtual",
+      "name": "greenfield.npc.yuki",
+      "portrait": "streetlife:textures/portrait/yuki.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.call.m18.s0.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": {
+        "key": "greenfield.dialogue.call.m18.s0.n1",
+        "args": [
+          "{player}"
+        ]
+      },
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

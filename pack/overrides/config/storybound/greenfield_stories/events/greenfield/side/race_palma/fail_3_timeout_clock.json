@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:timeout/side_race_palma_clock"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:side/race_palma",
+    "stage": "s3"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:side/race_palma",
+    "state": "failed"
+  }
+}

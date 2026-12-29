@@ -1,0 +1,15 @@
+{
+  "name": "greenfield.quest.m12.s3.w0",
+  "target": {
+    "pos": [
+      -2167,
+      66,
+      1030
+    ]
+  },
+  "quest": "greenfield:m12",
+  "stage": "s3",
+  "radius": 22,
+  "color": "#E05A47",
+  "marker": "event"
+}

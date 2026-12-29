@@ -1,0 +1,28 @@
+{
+  "trigger": {
+    "type": "quest_state_changed",
+    "quest": "greenfield:m18",
+    "state": "completed"
+  },
+  "conditions": {
+    "type": "flag",
+    "key": "greenfield:ending_justice",
+    "scope": "party",
+    "value": true
+  },
+  "once": "party",
+  "actions": [
+    {
+      "type": "play_scene",
+      "scene": "greenfield:ending_justice"
+    },
+    {
+      "type": "run_command",
+      "command": "streetlife money @s add 15000"
+    },
+    {
+      "type": "run_command",
+      "command": "streetlife owncar @s sports"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.whitlock",
+  "target": {
+    "pos": [
+      4744.5,
+      72,
+      -2957.5
+    ]
+  },
+  "quest": "greenfield:m18",
+  "stage": "s2"
+}

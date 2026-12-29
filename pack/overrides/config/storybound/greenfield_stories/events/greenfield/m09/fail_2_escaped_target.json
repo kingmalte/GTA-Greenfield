@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:escaped/m09_target"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:m09",
+    "stage": "s2"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:m09",
+    "state": "failed"
+  }
+}

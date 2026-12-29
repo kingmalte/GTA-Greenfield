@@ -1,0 +1,212 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 4,
+  "title": "greenfield.quest.m10.title",
+  "text": {
+    "active": "greenfield.quest.m10.active",
+    "completed": "greenfield.quest.m10.completed",
+    "failed": "greenfield.quest.m10.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m10/s0"
+          },
+          "text": "greenfield.quest.m10.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m10/s0"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4860,
+                70,
+                -100
+              ],
+              "radius": 24
+            }
+          },
+          "text": "greenfield.quest.m10.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m10/s1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m10/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m10_s2_a"
+          },
+          "text": "greenfield.quest.m10.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m10_s2_a squad cop 5 \"glock_17,m870,hk_mp5a5\" \"cop_1,cop_2\" 4860 70 -100 10"
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m10/s2"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m10/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:wanted_cleared"
+          },
+          "text": "greenfield.quest.m10.s3.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m10.s3.h0",
+              "after": 45
+            },
+            {
+              "text": "greenfield.quest.m10.s3.h1",
+              "after": 90
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 3"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m10/s3"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m09",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m10",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m10_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m10_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 3
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:phone",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 1.6
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:call/m10/after"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 2000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m10.passed",
+    "failed": "greenfield.quest.m10.lost"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "participants": {
+    "priest": {
+      "type": "bound",
+      "name": "greenfield.npc.priest"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "done": {
+      "type": "end",
+      "actions": [
+        {
+          "type": "run_command",
+          "command": "streetlife gun @s glock_17"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife ammo @s 9mm 60"
+        },
+        {
+          "type": "give_document",
+          "document": "greenfield:danny_letter"
+        }
+      ]
+    },
+    "n0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": {
+        "key": "greenfield.dialogue.m02.s0.n0",
+        "args": [
+          "{player}"
+        ]
+      },
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m02.s0.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m02.s0.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m02.s0.n3",
+      "next": "n4"
+    },
+    "n4": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m02.s0.n4",
+      "next": "n5"
+    },
+    "n5": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m02.s0.n5",
+      "next": "done"
+    }
+  }
+}

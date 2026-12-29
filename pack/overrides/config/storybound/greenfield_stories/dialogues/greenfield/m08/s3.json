@@ -1,0 +1,73 @@
+{
+  "participants": {
+    "danny": {
+      "type": "virtual",
+      "name": "greenfield.npc.danny"
+    },
+    "hale": {
+      "type": "virtual",
+      "name": "greenfield.npc.hale",
+      "portrait": "streetlife:textures/portrait/hale.png"
+    },
+    "yuki": {
+      "type": "bound",
+      "name": "greenfield.npc.yuki"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "done": {
+      "type": "end",
+      "actions": [
+        {
+          "type": "unlock_codex",
+          "entry": "greenfield:hale",
+          "section": "s0",
+          "target": "party"
+        }
+      ]
+    },
+    "n0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.m08.s3.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "danny",
+      "text": "greenfield.dialogue.m08.s3.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m08.s3.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "danny",
+      "text": "greenfield.dialogue.m08.s3.n3",
+      "next": "n4"
+    },
+    "n4": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.m08.s3.n4",
+      "next": "n5"
+    },
+    "n5": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m08.s3.n5",
+      "next": "n6"
+    },
+    "n6": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.m08.s3.n6",
+      "next": "done"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.m13.s5.w0",
+  "target": {
+    "pos": [
+      2132,
+      69,
+      287
+    ]
+  },
+  "quest": "greenfield:m13",
+  "stage": "s5"
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "path": "mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
+    "hashes": {
+      "sha1": "8237c346cb4c4f5ef34e489d11fca1c4deae0753",
+      "sha512": "f234fc10d5b36f32a0b3aabbfeb0d3e0e749cebf558e5115356d009622274d6a558933e3d386005cb251ac637eb103a0c072a952dec5399ed1a1d554ada1bf40"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/SzzJttH8/versions/ynVt8gti/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar"
+    ],
+    "fileSize": 68563537
+  },
+  {
+    "path": "mods/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+    "hashes": {
+      "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00",
+      "sha512": "d56b93ddb921285624b491d6a85aba23748bec9974867399c881c257eb25a746df92a735473adf3a6875e0928a56ff78245d5238eb9207b0e45c3fec20c896dc"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar"
+    ],
+    "fileSize": 2186351
+  },
+  {
+    "path": "mods/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+    "hashes": {
+      "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
+      "sha512": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar"
+    ],
+    "fileSize": 1427078
+  },
+  {
+    "path": "mods/sodium-neoforge-0.8.15+mc1.21.1.jar",
+    "hashes": {
+      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
+      "sha512": "6908e26136de93527135ac8985e2db6908a44f4d6177caae384a435a9cc1ca5f8f9bea8caa074ccee683284c5ee3512d30129011ae990eebacdab7a5ef8715a4"
+    },
+    "env": {
+      "client": "required",
+      "server": "unsupported"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 1298426
+  },
+  {
+    "path": "mods/lithium-neoforge-0.15.4+mc1.21.1.jar",
+    "hashes": {
+      "sha1": "97212e45c963730bbfc7c44780df99317814c21b",
+      "sha512": "2735da2088b88a8bdcd4ad02a2b6fffbfd3925557cefd4fa54b5477dfb9e582ea7f521300c060f57dff1325dd21bff276b7333363ad3371ed6893e3de9eca9cd"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 774220
+  },
+  {
+    "path": "mods/ferritecore-7.0.3-neoforge.jar",
+    "hashes": {
+      "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+      "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar"
+    ],
+    "fileSize": 121559
+  },
+  {
+    "path": "mods/modernfix-neoforge-5.29.2+mc1.21.1.jar",
+    "hashes": {
+      "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+      "sha512": "5772379ce63ce857cde1ae6d3d37cb4630604193a660d7f49e2e1bb9e01d4fe70e3233bf9c091a7aa65a747c55cc58b479748fd068723cfe6336e5ad12bd86f1"
+    },
+    "env": {
+      "client": "required",
+      "server": "required"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 633044
+  },
+  {
+    "path": "mods/entityculling-neoforge-1.12.3-mc1.21.1.jar",
+    "hashes": {
+      "sha1": "70b0e98f8f44c7b2d00d9249a2c88b07ae2cf604",
+      "sha512": "4cf3d3ff4ff604d40ad8695dbcda02c1bf1663a0674747f34182c2d7a06f3bcafd47719a9a434b0166f9035163037d7bac27ba5ab99003c84e5cb911d08e5e2f"
+    },
+    "env": {
+      "client": "required",
+      "server": "unsupported"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/NNAgCjsB/versions/pp9lpd91/entityculling-neoforge-1.12.3-mc1.21.1.jar"
+    ],
+    "fileSize": 1526850
+  },
+  {
+    "path": "mods/ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+    "hashes": {
+      "sha1": "a65c7290cfee7d3fab908130b1b4a40e90c1aa29",
+      "sha512": "549abcd0ea1847757fa1572e4c3b93ee93ab99555549b5fb9f9b79c44667e368a2aada6b7462b92f698ad7e67bc1321f30bc47554a134273baab3bccf0c35abf"
+    },
+    "env": {
+      "client": "required",
+      "server": "unsupported"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/5ZwdcRci/versions/I578nxbz/ImmediatelyFast-NeoForge-1.6.16%2B1.21.1.jar"
+    ],
+    "fileSize": 367825
+  },
+  {
+    "path": "mods/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar",
+    "hashes": {
+      "sha1": "796018fcae060183766e11ae803f8064c722b9e3",
+      "sha512": "0d939a77f8431c2c609617633b13c7fd9bc407c2a1c5fd73b8362e55c64705544e7bd2d0944f5c2069fce7cd081f7334f4e5a231cdc5cdaf156b7420e83e130b"
+    },
+    "env": {
+      "client": "optional",
+      "server": "optional"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/uCdwusMi/versions/tEprc6zx/DistantHorizons-3.5.0-1.21.1-fabric-neoforge.jar"
+    ],
+    "fileSize": 30336220
+  },
+  {
+    "path": "mods/iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
+    "hashes": {
+      "sha1": "1bd129cf7bce65d6b1c0543045f0620c98a0f885",
+      "sha512": "33fddb430e16222902eac75b8b3d57c381b0f3cc729f3b56c4628df12ca108f23a0b11e2feb167923d6d14d1fc7e8ee1a977ec421b19d1951bdca74c4092b9c5"
+    },
+    "env": {
+      "client": "optional",
+      "server": "unsupported"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar"
+    ],
+    "fileSize": 2540723
+  },
+  {
+    "path": "mods/voicechat-neoforge-1.21.1-2.6.28.jar",
+    "hashes": {
+      "sha1": "b2c7af178ff79546e4f4eb6aab2883189c4c99be",
+      "sha512": "65d9f51d263928a670d8dda07b0240d4463a57bb40acc9758921f7adbaa3b32c2963d9dd6fabbee13307a887bdba691f0b52761395f31d664fc5680fedc3ef2f"
+    },
+    "env": {
+      "client": "optional",
+      "server": "optional"
+    },
+    "downloads": [
+      "https://cdn.modrinth.com/data/9eGKb6K1/versions/1xbK8gcD/voicechat-neoforge-1.21.1-2.6.28.jar"
+    ],
+    "fileSize": 4936883
+  }
+]

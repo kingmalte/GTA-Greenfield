@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.priest",
+  "target": {
+    "pos": [
+      3401.5,
+      75,
+      846.5
+    ]
+  },
+  "quest": "greenfield:m02",
+  "stage": "s0"
+}

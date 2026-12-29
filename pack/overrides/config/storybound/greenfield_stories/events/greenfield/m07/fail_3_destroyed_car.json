@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:destroyed/m07_car"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:m07",
+    "stage": "s3"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:m07",
+    "state": "failed"
+  }
+}

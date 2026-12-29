@@ -1,0 +1,193 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 3,
+  "title": "greenfield.quest.side/race_westwood.title",
+  "text": {
+    "active": "greenfield.quest.side/race_westwood.active",
+    "completed": "greenfield.quest.side/race_westwood.completed",
+    "failed": "greenfield.quest.side/race_westwood.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2799,
+                69,
+                -213
+              ],
+              "radius": 14
+            }
+          },
+          "text": "greenfield.quest.side/race_westwood.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_westwood/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2185,
+                69,
+                -213
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_westwood.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_race_westwood_clock timer 125 streetlife.timer"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_westwood/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2185,
+                69,
+                44
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_westwood.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_westwood/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2799,
+                69,
+                44
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_westwood.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_westwood/s3a"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2799,
+                69,
+                -213
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_westwood.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_westwood/s4a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_westwood_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_westwood_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 2000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/race_westwood.passed",
+    "failed": "greenfield.quest.side/race_westwood.lost"
+  },
+  "repeatable": true
+}

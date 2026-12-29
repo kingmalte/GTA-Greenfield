@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.side/parcel_library.s0.w0",
+  "target": {
+    "pos": [
+      2250,
+      69,
+      -450
+    ]
+  },
+  "quest": "greenfield:side/parcel_library",
+  "stage": "s0"
+}

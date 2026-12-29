@@ -1,0 +1,24 @@
+{
+  "category": "characters",
+  "title": "greenfield.codex.mack",
+  "sections": [
+    {
+      "id": "s0",
+      "unlock": {
+        "on": [
+          "manual"
+        ]
+      }
+    },
+    {
+      "id": "s1",
+      "unlock": {
+        "on": [
+          "manual"
+        ]
+      },
+      "title": "greenfield.codex.mack.s1"
+    }
+  ],
+  "show_kills": false
+}

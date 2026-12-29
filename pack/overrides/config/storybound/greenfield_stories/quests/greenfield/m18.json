@@ -1,0 +1,176 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 5,
+  "title": "greenfield.quest.m18.title",
+  "text": {
+    "active": "greenfield.quest.m18.active",
+    "completed": "greenfield.quest.m18.completed",
+    "failed": "greenfield.quest.m18.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "log": "greenfield.quest.m18.s0.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4741,
+                72,
+                -2960
+              ],
+              "radius": 45
+            }
+          },
+          "text": "greenfield.quest.m18.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m18/s0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m18/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m18_s1_a"
+          },
+          "text": "greenfield.quest.m18.s1.o0"
+        },
+        {
+          "id": "o1",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m18_s1_b"
+          },
+          "text": "greenfield.quest.m18.s1.o1"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m18_s1_a squad gangster 6 \"m4a1,scar_l,m870\" \"guard\" 4741 72 -2960 12"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife order m18_s1_b squad gangster 4 \"hk416d,p90\" \"guard,pilot\" 4715 72 -2945 8 30"
+        },
+        {
+          "type": "give_item",
+          "item": "streetlife:medkit",
+          "count": 3
+        }
+      ],
+      "waypoints": [
+        "greenfield:m18/s1a",
+        "greenfield:m18/s1b"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m18/s2"
+          },
+          "text": "greenfield.quest.m18.s2.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m18/s2"
+      ],
+      "on_enter": [
+        {
+          "type": "spawn_entity",
+          "entity": "streetlife:npc",
+          "pos": [
+            4744.5,
+            72,
+            -2957.5
+          ],
+          "tag": "npc_whitlock",
+          "unique": true,
+          "name": "greenfield.npc.whitlock",
+          "nbt": {
+            "skin": "whitlock"
+          }
+        }
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m17",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m18",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m18_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m18_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "screen_text": {
+    "completed": "greenfield.quest.m18.passed",
+    "failed": "greenfield.quest.m18.lost"
+  }
+}

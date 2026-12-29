@@ -1,0 +1,6 @@
+# Only what differs from TaCZ's defaults: the map stays in one piece.
+[ammo]
+	ExplosiveAmmoDestroysBlock = false
+	ExplosiveAmmoFire = false
+	DestroyGlass = false
+	IgniteBlock = false

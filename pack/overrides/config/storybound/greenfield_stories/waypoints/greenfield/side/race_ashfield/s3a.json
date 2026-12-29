@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.side/race_ashfield.s3.w0",
+  "target": {
+    "pos": [
+      -510,
+      69,
+      -1127.5
+    ]
+  },
+  "quest": "greenfield:side/race_ashfield",
+  "stage": "s3",
+  "color": "#F2B632"
+}

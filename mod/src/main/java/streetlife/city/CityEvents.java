@@ -94,6 +94,7 @@ public final class CityEvents {
     static void death(LivingDeathEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || !City.active(p.server)) return;
         e.setCanceled(true);
+        Streetlife.LOG.info("{}", e.getSource().getLocalizedDeathMessage(p).getString());
         City.wasted(p);
     }
 

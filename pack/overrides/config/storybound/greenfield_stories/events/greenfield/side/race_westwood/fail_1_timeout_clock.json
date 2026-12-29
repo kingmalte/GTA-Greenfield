@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:timeout/side_race_westwood_clock"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:side/race_westwood",
+    "stage": "s1"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:side/race_westwood",
+    "state": "failed"
+  }
+}

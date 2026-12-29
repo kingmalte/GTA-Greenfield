@@ -1,0 +1,73 @@
+{
+  "category": "contract",
+  "scope": "party",
+  "difficulty": 3,
+  "title": "greenfield.quest.side/hit_hardcore.title",
+  "text": {
+    "active": "greenfield.quest.side/hit_hardcore.active",
+    "completed": "greenfield.quest.side/hit_hardcore.completed",
+    "failed": "greenfield.quest.side/hit_hardcore.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/side_hit_hardcore_s0_a"
+          },
+          "text": "greenfield.quest.side/hit_hardcore.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_hit_hardcore_s0_a squad gangster 6 \"uzi,m870\" \"pier_1,pier_2\" -2012 69 -1001 10"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/hit_hardcore/s0a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_hardcore_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_hardcore_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 1800"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/hit_hardcore.passed",
+    "failed": "greenfield.quest.side/hit_hardcore.lost"
+  },
+  "repeatable": true
+}

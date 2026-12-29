@@ -1,0 +1,190 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 1,
+  "title": "greenfield.quest.m01.title",
+  "text": {
+    "active": "greenfield.quest.m01.active",
+    "completed": "greenfield.quest.m01.completed",
+    "failed": "greenfield.quest.m01.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "log": "greenfield.quest.m01.s0.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/m01_car"
+          },
+          "text": "greenfield.quest.m01.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m01_car car compact 3377 78 -1680 -90"
+        },
+        {
+          "type": "play_scene",
+          "scene": "greenfield:arrival"
+        },
+        {
+          "type": "run_command",
+          "command": "time set day"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m01/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                2132,
+                69,
+                287
+              ],
+              "radius": 26
+            }
+          },
+          "text": "greenfield.quest.m01.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "show_tip",
+          "text": "greenfield.tip.drive",
+          "keybind": "key.streetlife.car"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m01/s1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m01/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m01/s2"
+          },
+          "text": "greenfield.quest.m01.s2.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m01/s2"
+      ],
+      "log": "greenfield.quest.m01.s2.log"
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "custom",
+      "id": "streetlife:arrived"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_start": [
+    {
+      "type": "title",
+      "title": "greenfield.title.act1",
+      "subtitle": "greenfield.title.act1.sub",
+      "fade_in": 10,
+      "stay": 70,
+      "fade_out": 20
+    },
+    {
+      "type": "give_document",
+      "document": "greenfield:herald_1"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m01_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m01_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "run_command",
+      "command": "streetlife owncar @s compact"
+    },
+    {
+      "type": "unlock_codex",
+      "entry": "greenfield:danny",
+      "section": "s0",
+      "target": "party"
+    },
+    {
+      "type": "unlock_codex",
+      "entry": "greenfield:rosa",
+      "section": "s0",
+      "target": "party"
+    },
+    {
+      "type": "show_tip",
+      "text": "greenfield.tip.phone",
+      "keybind": "key.streetlife.phone"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 200"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m01.passed",
+    "failed": "greenfield.quest.m01.lost"
+  }
+}

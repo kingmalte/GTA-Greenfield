@@ -1,0 +1,17 @@
+{
+  "participants": {
+    "hale": {
+      "type": "bound",
+      "name": "greenfield.npc.hale"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.hale.n0",
+      "next": "@end"
+    }
+  }
+}

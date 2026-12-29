@@ -1,0 +1,20 @@
+{
+  "participants": {
+    "yuki": {
+      "type": "virtual",
+      "name": "greenfield.npc.yuki",
+      "portrait": "streetlife:textures/portrait/yuki.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.call.m13.s4.n0",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

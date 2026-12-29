@@ -1,0 +1,73 @@
+{
+  "participants": {
+    "mack": {
+      "type": "bound",
+      "name": "greenfield.npc.mack"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m13.s0.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m13.s0.n1",
+      "next": "n2"
+    },
+    "n2_0_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m13.s0.n2_0_0",
+      "next": "n3"
+    },
+    "n2_1_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m13.s0.n2_1_0",
+      "next": "n3"
+    },
+    "n2": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.m13.s0.n2.o0",
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife gun @s m870"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife ammo @s 12g 48"
+            }
+          ],
+          "next": "n2_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.m13.s0.n2.o1",
+          "actions": [
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m13",
+              "stage": "s2"
+            }
+          ],
+          "next": "n2_1_0"
+        }
+      ]
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m13.s0.n3",
+      "next": "@end"
+    }
+  }
+}

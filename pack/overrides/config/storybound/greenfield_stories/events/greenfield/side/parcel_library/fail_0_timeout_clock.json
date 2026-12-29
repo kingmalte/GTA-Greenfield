@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:timeout/side_parcel_library_clock"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:side/parcel_library",
+    "stage": "s0"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:side/parcel_library",
+    "state": "failed"
+  }
+}

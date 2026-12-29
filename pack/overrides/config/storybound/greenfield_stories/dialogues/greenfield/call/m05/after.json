@@ -1,0 +1,31 @@
+{
+  "participants": {
+    "chispa": {
+      "type": "virtual",
+      "name": "greenfield.npc.chispa",
+      "portrait": "streetlife:textures/portrait/chispa.png"
+    },
+    "mack": {
+      "type": "virtual",
+      "name": "greenfield.npc.mack",
+      "portrait": "streetlife:textures/portrait/mack.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.call.m05.after.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.call.m05.after.n1",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

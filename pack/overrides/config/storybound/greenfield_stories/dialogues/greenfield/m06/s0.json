@@ -1,0 +1,46 @@
+{
+  "participants": {
+    "mack": {
+      "type": "bound",
+      "name": "greenfield.npc.mack"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "done": {
+      "type": "end",
+      "actions": [
+        {
+          "type": "unlock_codex",
+          "entry": "greenfield:pier_kings",
+          "section": "s0",
+          "target": "party"
+        }
+      ]
+    },
+    "n0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m06.s0.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m06.s0.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m06.s0.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.m06.s0.n3",
+      "next": "done"
+    }
+  }
+}

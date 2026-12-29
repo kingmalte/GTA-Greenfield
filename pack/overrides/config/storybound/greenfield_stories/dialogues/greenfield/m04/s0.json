@@ -1,0 +1,41 @@
+{
+  "participants": {
+    "chispa": {
+      "type": "bound",
+      "name": "greenfield.npc.chispa"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.m04.s0.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.m04.s0.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m04.s0.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.m04.s0.n3",
+      "next": "n4"
+    },
+    "n4": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.m04.s0.n4",
+      "next": "@end"
+    }
+  }
+}

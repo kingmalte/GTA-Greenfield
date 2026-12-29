@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_whitlock"
+  },
+  "display_name": "greenfield.npc.whitlock",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m18/s2",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m18",
+        "stage": "s2"
+      }
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true
+}

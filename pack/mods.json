@@ -1,0 +1,77 @@
+{
+  "name": "Greenfield Stories: Blutgeld",
+  "version": "1.0.0",
+  "summary": "GTA-artige Story-Kampagne auf der Karte Greenfield v0.5.4: Autos, Waffen, Polizei, Nebenjobs. / A GTA-like story campaign on the map Greenfield v0.5.4.",
+  "neoforge": "21.1.256",
+  "mods": [
+    {
+      "name": "TaCZ",
+      "project": "SzzJttH8",
+      "version": "ynVt8gti"
+    },
+    {
+      "name": "Xaero's Minimap",
+      "project": "1bokaNcj",
+      "version": "irjR7dHk"
+    },
+    {
+      "name": "Xaero's World Map",
+      "project": "NcUtCpym",
+      "version": "SnQ4SoDe"
+    },
+    {
+      "name": "Sodium",
+      "project": "AANobbMI",
+      "version": "npJ9iftz",
+      "server": "unsupported"
+    },
+    {
+      "name": "Lithium",
+      "project": "gvQqBUqZ",
+      "version": "DDUrRVCA"
+    },
+    {
+      "name": "FerriteCore",
+      "project": "uXXizFIs",
+      "version": "x7kQWVju"
+    },
+    {
+      "name": "ModernFix",
+      "project": "nmDcB62a",
+      "version": "sKWZJdbL"
+    },
+    {
+      "name": "EntityCulling",
+      "project": "NNAgCjsB",
+      "version": "pp9lpd91",
+      "server": "unsupported"
+    },
+    {
+      "name": "ImmediatelyFast",
+      "project": "5ZwdcRci",
+      "version": "I578nxbz",
+      "server": "unsupported"
+    },
+    {
+      "name": "Distant Horizons",
+      "project": "uCdwusMi",
+      "version": "tEprc6zx",
+      "client": "optional",
+      "server": "optional"
+    },
+    {
+      "name": "Iris Shaders",
+      "project": "YL57xq9U",
+      "version": "KduFYu4t",
+      "client": "optional",
+      "server": "unsupported"
+    },
+    {
+      "name": "Simple Voice Chat",
+      "project": "9eGKb6K1",
+      "version": "1xbK8gcD",
+      "client": "optional",
+      "server": "optional"
+    }
+  ]
+}

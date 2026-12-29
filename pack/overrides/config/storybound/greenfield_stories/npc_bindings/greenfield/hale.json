@@ -1,0 +1,42 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_hale"
+  },
+  "display_name": "greenfield.npc.hale",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m10/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m10",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:hale",
+      "conditions": {
+        "type": "not",
+        "condition": {
+          "type": "quest",
+          "quest": "greenfield:m10",
+          "state": "completed"
+        }
+      }
+    },
+    {
+      "dialogue": "greenfield:hale_after",
+      "priority": -5
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:hale",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

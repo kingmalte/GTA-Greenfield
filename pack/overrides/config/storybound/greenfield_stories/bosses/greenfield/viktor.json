@@ -1,0 +1,24 @@
+{
+  "entity": {
+    "type": "streetlife:gangster",
+    "tag": "m15_s1_b"
+  },
+  "title": "greenfield.npc.viktor",
+  "lore": {
+    "unlock": {
+      "on": [
+        "seen",
+        "killed"
+      ]
+    }
+  },
+  "tactics": {
+    "unlock": {
+      "on": [
+        "seen",
+        "killed"
+      ]
+    }
+  },
+  "participation": 0.0
+}

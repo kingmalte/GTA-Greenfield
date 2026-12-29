@@ -1,0 +1,211 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 4,
+  "title": "greenfield.quest.m12.title",
+  "text": {
+    "active": "greenfield.quest.m12.active",
+    "completed": "greenfield.quest.m12.completed",
+    "failed": "greenfield.quest.m12.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "log": "greenfield.quest.m12.s0.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2167,
+                66,
+                1048
+              ],
+              "radius": 40
+            }
+          },
+          "text": "greenfield.quest.m12.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m12/s0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m12/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m12_s1_a"
+          },
+          "text": "greenfield.quest.m12.s1.o0"
+        },
+        {
+          "id": "o1",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m12_s1_b"
+          },
+          "text": "greenfield.quest.m12.s1.o1"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m12_s1_a squad gangster 5 \"ak47,m870,uzi\" \"syndicate_1,syndicate_2\" -2167 66 1048 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife order m12_s1_b squad gangster 3 \"scar_l,ump45\" \"syndicate_1\" -2185 66 1065 7"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m12/s1a",
+        "greenfield:m12/s1b"
+      ]
+    },
+    {
+      "id": "s2",
+      "log": "greenfield.quest.m12.s2.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/m12_s2"
+          },
+          "text": "greenfield.quest.m12.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m12_s2 hold -2167 66 1048 8 20 streetlife.hold.search"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m12/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m12_s3_a"
+          },
+          "text": "greenfield.quest.m12.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m12_s3_a squad gangster 6 \"ak47,m4a1,m870\" \"syndicate_1,syndicate_2\" -2167 66 1030 12"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m12/s3"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m12/s3a"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m11",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m12",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m12_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m12_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "unlock_codex",
+      "entry": "greenfield:danny",
+      "section": "s1",
+      "target": "party"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 5000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m12.passed",
+    "failed": "greenfield.quest.m12.lost"
+  }
+}

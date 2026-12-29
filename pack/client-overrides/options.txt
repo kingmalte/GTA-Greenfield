@@ -1,0 +1,5 @@
+version:3955
+tutorialStep:none
+joinedFirstServer:true
+key_key.swapOffhand:key.keyboard.unknown
+key_key.socialInteractions:key.keyboard.unknown

@@ -1,0 +1,10 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:phone_job"
+  },
+  "actions": {
+    "type": "start_dialogue",
+    "dialogue": "greenfield:phone/job"
+  }
+}

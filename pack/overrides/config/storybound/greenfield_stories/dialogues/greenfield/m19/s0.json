@@ -1,0 +1,79 @@
+{
+  "participants": {
+    "priest": {
+      "type": "bound",
+      "name": "greenfield.npc.priest"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m19.s0.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m19.s0.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m19.s0.n2",
+      "next": "n3"
+    },
+    "n3_0_0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m19.s0.n3_0_0",
+      "next": "@end"
+    },
+    "n3_1_0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m19.s0.n3_1_0",
+      "next": "@end"
+    },
+    "n3_2_0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.m19.s0.n3_2_0",
+      "next": "@end"
+    },
+    "n3": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.m19.s0.n3.o0",
+          "conditions": {
+            "type": "flag",
+            "key": "greenfield:ending_justice",
+            "scope": "party",
+            "value": true
+          },
+          "next": "n3_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.m19.s0.n3.o1",
+          "conditions": {
+            "type": "flag",
+            "key": "greenfield:ending_money",
+            "scope": "party",
+            "value": true
+          },
+          "next": "n3_1_0"
+        },
+        {
+          "id": "o2",
+          "text": "greenfield.dialogue.m19.s0.n3.o2",
+          "next": "n3_2_0"
+        }
+      ]
+    }
+  }
+}

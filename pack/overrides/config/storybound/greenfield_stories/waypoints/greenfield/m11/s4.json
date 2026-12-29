@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.rosa",
+  "target": {
+    "pos": [
+      2138.5,
+      69,
+      283.5
+    ]
+  },
+  "quest": "greenfield:m11",
+  "stage": "s4"
+}

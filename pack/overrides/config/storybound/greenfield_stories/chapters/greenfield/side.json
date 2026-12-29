@@ -1,0 +1,85 @@
+{
+  "title": "greenfield.chapter.side",
+  "order": 5,
+  "icon": "streetlife:phone",
+  "nodes": [
+    {
+      "type": "quest",
+      "id": "greenfield:side/parcel_palma",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/parcel_library",
+      "x": 240,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/parcel_airport",
+      "x": 440,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/race_palma",
+      "x": 40,
+      "y": 130
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/race_westwood",
+      "x": 240,
+      "y": 130
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/race_ashfield",
+      "x": 440,
+      "y": 130
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/list",
+      "x": 40,
+      "y": 220
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/hit_motel",
+      "x": 240,
+      "y": 220
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/hit_hardcore",
+      "x": 440,
+      "y": 220
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/hit_springfield",
+      "x": 40,
+      "y": 310
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/hit_gamma",
+      "x": 240,
+      "y": 310
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/masts",
+      "x": 440,
+      "y": 310
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:side/tapes",
+      "x": 40,
+      "y": 400
+    }
+  ]
+}

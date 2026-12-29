@@ -1,0 +1,85 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_yuki"
+  },
+  "display_name": "greenfield.npc.yuki",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m07/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m07",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m08/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m08",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m08/s3",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m08",
+        "stage": "s3"
+      }
+    },
+    {
+      "dialogue": "greenfield:m14/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m14",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m16/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m16",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:yuki",
+      "conditions": {
+        "type": "any",
+        "conditions": [
+          {
+            "type": "quest",
+            "quest": "greenfield:m07",
+            "state": "active"
+          },
+          {
+            "type": "quest",
+            "quest": "greenfield:m07",
+            "state": "completed"
+          }
+        ]
+      }
+    },
+    {
+      "dialogue": "greenfield:yuki_before",
+      "priority": -10
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:yuki",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

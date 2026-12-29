@@ -1,0 +1,164 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 2,
+  "title": "greenfield.quest.m03.title",
+  "text": {
+    "active": "greenfield.quest.m03.active",
+    "completed": "greenfield.quest.m03.completed",
+    "failed": "greenfield.quest.m03.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m03/s0"
+          },
+          "text": "greenfield.quest.m03.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m03/s0"
+      ],
+      "log": "greenfield.quest.m03.s0.log"
+    },
+    {
+      "id": "s1",
+      "log": "greenfield.quest.m03.s1.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:shopped/guns"
+          },
+          "text": "greenfield.quest.m03.s1.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m03.s1.h0",
+              "after": 45
+            }
+          ]
+        }
+      ],
+      "waypoints": [
+        "greenfield:m03/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m03_s2_a"
+          },
+          "text": "greenfield.quest.m03.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m03_s2_a squad gangster 4 \"glock_17,-,uzi,glock_17\" \"gang_1,gang_2\" 3746 73 -245 8"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m03/s2"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m03/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m03/s3"
+          },
+          "text": "greenfield.quest.m03.s3.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m03/s3"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m02",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m03",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m03_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m03_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 900"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m03.passed",
+    "failed": "greenfield.quest.m03.lost"
+  }
+}

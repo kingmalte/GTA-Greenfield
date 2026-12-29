@@ -1,0 +1,111 @@
+{
+  "participants": {
+    "whitlock": {
+      "type": "bound",
+      "name": "greenfield.npc.whitlock"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "done": {
+      "type": "end",
+      "actions": [
+        {
+          "type": "run_command",
+          "command": "kill @e[type=streetlife:npc,tag=npc_whitlock]"
+        }
+      ]
+    },
+    "n0": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.m18.s2.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m18.s2.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.m18.s2.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.m18.s2.n3",
+      "next": "n4"
+    },
+    "n4_0_0": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.m18.s2.n4_0_0",
+      "next": "n4_0_1"
+    },
+    "n4_0_1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m18.s2.n4_0_1",
+      "next": "done"
+    },
+    "n4_1_0": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.m18.s2.n4_1_0",
+      "next": "n4_1_1"
+    },
+    "n4_1_1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m18.s2.n4_1_1",
+      "next": "done"
+    },
+    "n4": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.m18.s2.n4.o0",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "greenfield:ending_money",
+              "scope": "party",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "key": "greenfield:ending_justice",
+              "scope": "party",
+              "value": true
+            }
+          ],
+          "next": "n4_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.m18.s2.n4.o1",
+          "actions": [
+            {
+              "type": "set_flag",
+              "key": "greenfield:ending_justice",
+              "scope": "party",
+              "value": false
+            },
+            {
+              "type": "set_flag",
+              "key": "greenfield:ending_money",
+              "scope": "party",
+              "value": true
+            }
+          ],
+          "next": "n4_1_0"
+        }
+      ]
+    }
+  }
+}

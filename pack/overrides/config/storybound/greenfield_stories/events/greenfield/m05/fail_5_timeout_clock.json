@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:timeout/m05_clock"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:m05",
+    "stage": "s5"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:m05",
+    "state": "failed"
+  }
+}

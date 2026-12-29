@@ -1,0 +1,7 @@
+{
+  "kind": "contract",
+  "title": "greenfield.document.manifest",
+  "journal": {
+    "add_on_read": true
+  }
+}

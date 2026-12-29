@@ -1,0 +1,37 @@
+{
+  "title": "greenfield.chapter.act3",
+  "order": 3,
+  "icon": "streetlife:ledger",
+  "nodes": [
+    {
+      "type": "quest",
+      "id": "greenfield:m11",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m12",
+      "x": 240,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m13",
+      "x": 440,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m14",
+      "x": 40,
+      "y": 130
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m15",
+      "x": 240,
+      "y": 130
+    }
+  ]
+}

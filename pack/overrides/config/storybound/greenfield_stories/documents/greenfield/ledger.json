@@ -1,0 +1,7 @@
+{
+  "kind": "book",
+  "title": "greenfield.document.ledger",
+  "journal": {
+    "add_on_read": true
+  }
+}

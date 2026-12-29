@@ -1,0 +1,5 @@
+{
+  "type": "bool",
+  "scope": "player",
+  "description": "Set by Streetlife for a moment after the player was wasted or busted."
+}

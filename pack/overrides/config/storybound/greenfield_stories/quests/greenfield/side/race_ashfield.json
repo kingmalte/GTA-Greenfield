@@ -1,0 +1,193 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 4,
+  "title": "greenfield.quest.side/race_ashfield.title",
+  "text": {
+    "active": "greenfield.quest.side/race_ashfield.active",
+    "completed": "greenfield.quest.side/race_ashfield.completed",
+    "failed": "greenfield.quest.side/race_ashfield.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -510,
+                69,
+                -1268
+              ],
+              "radius": 14
+            }
+          },
+          "text": "greenfield.quest.side/race_ashfield.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_ashfield/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -328.6,
+                69,
+                -1268
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_ashfield.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_race_ashfield_clock timer 70 streetlife.timer"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_ashfield/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -328.6,
+                69,
+                -1127.5
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_ashfield.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_ashfield/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -510,
+                69,
+                -1127.5
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_ashfield.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_ashfield/s3a"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -510,
+                69,
+                -1268
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_ashfield.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_ashfield/s4a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_ashfield_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_ashfield_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 2500"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/race_ashfield.passed",
+    "failed": "greenfield.quest.side/race_ashfield.lost"
+  },
+  "repeatable": true
+}

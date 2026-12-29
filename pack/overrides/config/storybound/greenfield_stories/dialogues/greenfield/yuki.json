@@ -1,0 +1,84 @@
+{
+  "participants": {
+    "yuki": {
+      "type": "bound",
+      "name": "greenfield.npc.yuki"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.yuki.n0",
+      "next": "n1"
+    },
+    "n1_0_0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.yuki.n1_0_0",
+      "next": "@end"
+    },
+    "n1_1_0": {
+      "type": "line",
+      "speaker": "yuki",
+      "text": "greenfield.dialogue.yuki.n1_1_0",
+      "next": "@end"
+    },
+    "n1": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.yuki.n1.o0",
+          "conditions": [
+            {
+              "type": "quest",
+              "quest": "greenfield:m08",
+              "state": "completed"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/masts",
+                "state": "completed"
+              }
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/masts",
+                "state": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/masts",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/masts",
+              "state": "active"
+            }
+          ],
+          "next": "n1_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.yuki.n1.o1",
+          "next": "n1_1_0"
+        },
+        {
+          "id": "o2",
+          "text": "greenfield.dialogue.yuki.n1.o2",
+          "next": "@end"
+        }
+      ]
+    }
+  }
+}

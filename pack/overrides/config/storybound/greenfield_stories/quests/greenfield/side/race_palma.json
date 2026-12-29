@@ -1,0 +1,193 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 2,
+  "title": "greenfield.quest.side/race_palma.title",
+  "text": {
+    "active": "greenfield.quest.side/race_palma.active",
+    "completed": "greenfield.quest.side/race_palma.completed",
+    "failed": "greenfield.quest.side/race_palma.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                656
+              ],
+              "radius": 14
+            }
+          },
+          "text": "greenfield.quest.side/race_palma.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_palma/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                5170,
+                72,
+                656
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_palma.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_race_palma_clock timer 105 streetlife.timer"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_palma/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                5170,
+                72,
+                936
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_palma.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_palma/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                936
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_palma.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_palma/s3a"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                656
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.side/race_palma.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/race_palma/s4a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_palma_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_race_palma_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 1500"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/race_palma.passed",
+    "failed": "greenfield.quest.side/race_palma.lost"
+  },
+  "repeatable": true
+}

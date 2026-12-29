@@ -1,0 +1,74 @@
+{
+  "participants": {
+    "rosa": {
+      "type": "bound",
+      "name": "greenfield.npc.rosa"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.m01.s2.n1",
+      "next": "n2"
+    },
+    "n2": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n2",
+      "next": "n3"
+    },
+    "n3": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n3",
+      "next": "n4"
+    },
+    "n4_0_0": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n4_0_0",
+      "next": "n5"
+    },
+    "n4_1_0": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n4_1_0",
+      "next": "n5"
+    },
+    "n4": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.m01.s2.n4.o0",
+          "next": "n4_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.m01.s2.n4.o1",
+          "next": "n4_1_0"
+        }
+      ]
+    },
+    "n5": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n5",
+      "next": "n6"
+    },
+    "n6": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.m01.s2.n6",
+      "next": "@end"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_rosa"
+  },
+  "display_name": "greenfield.npc.rosa",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m01/s2",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m01",
+        "stage": "s2"
+      }
+    },
+    {
+      "dialogue": "greenfield:m07/s5",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m07",
+        "stage": "s5"
+      }
+    },
+    {
+      "dialogue": "greenfield:m11/s4",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m11",
+        "stage": "s4"
+      }
+    },
+    {
+      "dialogue": "greenfield:rosa"
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:rosa",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

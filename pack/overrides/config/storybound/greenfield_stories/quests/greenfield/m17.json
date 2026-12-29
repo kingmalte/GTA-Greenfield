@@ -1,0 +1,268 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 5,
+  "title": "greenfield.quest.m17.title",
+  "text": {
+    "active": "greenfield.quest.m17.active",
+    "completed": "greenfield.quest.m17.completed",
+    "failed": "greenfield.quest.m17.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2575,
+                69,
+                455
+              ],
+              "radius": 45
+            }
+          },
+          "text": "greenfield.quest.m17.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m17/s0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m17/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m17_s1_a"
+          },
+          "text": "greenfield.quest.m17.s1.o0"
+        },
+        {
+          "id": "o1",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m17_s1_b"
+          },
+          "text": "greenfield.quest.m17.s1.o1"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m17_s1_a squad cop 5 \"m4a1,hk_mp5a5,m870\" \"cop_1,cop_2\" -2575 69 455 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife order m17_s1_b squad swat 3 \"hk416d\" \"swat\" -2560 69 470 6"
+        },
+        {
+          "type": "give_item",
+          "item": "streetlife:medkit",
+          "count": 2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m17/s1a",
+        "greenfield:m17/s1b"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m17/s2"
+          },
+          "text": "greenfield.quest.m17.s2.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m17/s2"
+      ],
+      "on_enter": [
+        {
+          "type": "spawn_entity",
+          "entity": "streetlife:npc",
+          "pos": [
+            -2572.5,
+            69,
+            458.5
+          ],
+          "tag": "npc_yuki_free",
+          "unique": true,
+          "name": "greenfield.npc.yuki_free",
+          "nbt": {
+            "skin": "yuki"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:destroyed/m17_target"
+          },
+          "text": "greenfield.quest.m17.s3.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m17.s3.h0",
+              "after": 45
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m17_target getaway police westwood m4a1"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m17/s3"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m17/s3a",
+        "greenfield:m17/s3b"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:wanted_cleared"
+          },
+          "text": "greenfield.quest.m17.s4.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m17.s4.h0",
+              "after": 45
+            },
+            {
+              "text": "greenfield.quest.m17.s4.h1",
+              "after": 90
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 3"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m17/s4"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m16",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m17",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m17_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m17_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 9000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m17.passed",
+    "failed": "greenfield.quest.m17.lost"
+  }
+}

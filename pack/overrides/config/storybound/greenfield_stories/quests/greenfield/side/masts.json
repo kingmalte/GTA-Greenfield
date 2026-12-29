@@ -1,0 +1,138 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 2,
+  "title": "greenfield.quest.side/masts.title",
+  "text": {
+    "active": "greenfield.quest.side/masts.active",
+    "completed": "greenfield.quest.side/masts.completed",
+    "failed": "greenfield.quest.side/masts.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/side_masts_s0"
+          },
+          "text": "greenfield.quest.side/masts.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_masts_s0 hold 4682 76 -1396 16 20 streetlife.hold.upload"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/masts/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/side_masts_s1"
+          },
+          "text": "greenfield.quest.side/masts.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_masts_s1 hold -2677 69 -1854 16 20 streetlife.hold.upload"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/masts/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/side_masts_s2"
+          },
+          "text": "greenfield.quest.side/masts.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_masts_s2 hold 1868 84 -562 16 20 streetlife.hold.upload"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/masts/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/side_masts_s3"
+          },
+          "text": "greenfield.quest.side/masts.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_masts_s3 hold -355 70 -1073 16 20 streetlife.hold.upload"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/masts/s3a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_masts_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_masts_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 8000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/masts.passed",
+    "failed": "greenfield.quest.side/masts.lost"
+  }
+}

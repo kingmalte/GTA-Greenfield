@@ -1,0 +1,25 @@
+{
+  "participants": {
+    "mack": {
+      "type": "virtual",
+      "name": "greenfield.npc.mack",
+      "portrait": "streetlife:textures/portrait/mack.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": {
+        "key": "greenfield.dialogue.call.m13.s3.n0",
+        "args": [
+          "{player}"
+        ]
+      },
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

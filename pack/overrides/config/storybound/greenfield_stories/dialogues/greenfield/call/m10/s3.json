@@ -1,0 +1,20 @@
+{
+  "participants": {
+    "hale": {
+      "type": "virtual",
+      "name": "greenfield.npc.hale",
+      "portrait": "streetlife:textures/portrait/hale.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "hale",
+      "text": "greenfield.dialogue.call.m10.s3.n0",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.m13.s3.w0",
+  "target": {
+    "pos": [
+      3009,
+      69,
+      331
+    ]
+  },
+  "quest": "greenfield:m13",
+  "stage": "s3",
+  "radius": 9
+}

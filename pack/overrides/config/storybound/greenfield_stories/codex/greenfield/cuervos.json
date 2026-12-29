@@ -1,0 +1,15 @@
+{
+  "category": "lore",
+  "title": "greenfield.codex.cuervos",
+  "sections": [
+    {
+      "id": "s0",
+      "unlock": {
+        "on": [
+          "manual"
+        ]
+      }
+    }
+  ],
+  "show_kills": false
+}

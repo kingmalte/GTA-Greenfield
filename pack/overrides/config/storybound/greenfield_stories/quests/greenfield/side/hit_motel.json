@@ -1,0 +1,73 @@
+{
+  "category": "contract",
+  "scope": "party",
+  "difficulty": 2,
+  "title": "greenfield.quest.side/hit_motel.title",
+  "text": {
+    "active": "greenfield.quest.side/hit_motel.active",
+    "completed": "greenfield.quest.side/hit_motel.completed",
+    "failed": "greenfield.quest.side/hit_motel.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/side_hit_motel_s0_a"
+          },
+          "text": "greenfield.quest.side/hit_motel.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_hit_motel_s0_a squad gangster 5 \"glock_17,uzi\" \"gang_1,gang_2\" 4545 76 1102 10"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/hit_motel/s0a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_motel_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_motel_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 1200"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/hit_motel.passed",
+    "failed": "greenfield.quest.side/hit_motel.lost"
+  },
+  "repeatable": true
+}

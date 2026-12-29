@@ -1,0 +1,21 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_yuki_free"
+  },
+  "display_name": "greenfield.npc.yuki_free",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m17/s2",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m17",
+        "stage": "s2"
+      }
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true
+}

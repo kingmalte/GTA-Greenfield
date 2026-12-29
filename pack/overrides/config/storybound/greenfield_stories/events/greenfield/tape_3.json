@@ -1,0 +1,46 @@
+{
+  "trigger": {
+    "type": "area_entered",
+    "area": {
+      "center": [
+        3584,
+        72,
+        -234
+      ],
+      "radius": 11
+    }
+  },
+  "conditions": [
+    {
+      "type": "quest",
+      "quest": "greenfield:side/tapes",
+      "stage": "s0"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "flag",
+        "key": "greenfield:tape_3",
+        "scope": "party",
+        "value": true
+      }
+    }
+  ],
+  "actions": [
+    {
+      "type": "set_flag",
+      "key": "greenfield:tape_3",
+      "scope": "party",
+      "value": true
+    },
+    {
+      "type": "give_document",
+      "document": "greenfield:tape_3"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:star",
+      "pitch": 1.0
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "greenfield.quest.m09.s2.w0",
+  "target": {
+    "pos": [
+      4918,
+      72,
+      656
+    ]
+  },
+  "quest": "greenfield:m09",
+  "stage": "s2",
+  "radius": 40,
+  "color": "#E05A47",
+  "marker": "event"
+}

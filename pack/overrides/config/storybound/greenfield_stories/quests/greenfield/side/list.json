@@ -1,0 +1,238 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 3,
+  "title": "greenfield.quest.side/list.title",
+  "text": {
+    "active": "greenfield.quest.side/list.active",
+    "completed": "greenfield.quest.side/list.completed",
+    "failed": "greenfield.quest.side/list.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/side_list_car0"
+          },
+          "text": "greenfield.quest.side/list.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_list_car0 delivery suv 3428.5 77 -1656.5 270 4396 67 482 10"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s0a"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/side_list_car0"
+          },
+          "text": "greenfield.quest.side/list.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/side_list_car1"
+          },
+          "text": "greenfield.quest.side/list.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_list_car1 delivery van -2108.5 69 228 180 4396 67 482 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife money @s add 2500"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/side_list_car1"
+          },
+          "text": "greenfield.quest.side/list.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s3a"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/side_list_car2"
+          },
+          "text": "greenfield.quest.side/list.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_list_car2 delivery pickup 4822.5 70 -25.5 90 4396 67 482 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife money @s add 3500"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s4a"
+      ]
+    },
+    {
+      "id": "s5",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/side_list_car2"
+          },
+          "text": "greenfield.quest.side/list.s5.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s5a"
+      ]
+    },
+    {
+      "id": "s6",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/side_list_car3"
+          },
+          "text": "greenfield.quest.side/list.s6.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_list_car3 delivery sports 4861.5 71 742.5 180 4396 67 482 10"
+        },
+        {
+          "type": "run_command",
+          "command": "streetlife money @s add 2500"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s6a"
+      ]
+    },
+    {
+      "id": "s7",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/side_list_car3"
+          },
+          "text": "greenfield.quest.side/list.s7.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 1"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/list/s7a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_list_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_list_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 11000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/list.passed",
+    "failed": "greenfield.quest.side/list.lost"
+  }
+}

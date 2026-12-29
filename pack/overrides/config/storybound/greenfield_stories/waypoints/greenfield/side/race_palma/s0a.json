@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.side/race_palma.s0.w0",
+  "target": {
+    "pos": [
+      4918,
+      72,
+      656
+    ]
+  },
+  "quest": "greenfield:side/race_palma",
+  "stage": "s0"
+}

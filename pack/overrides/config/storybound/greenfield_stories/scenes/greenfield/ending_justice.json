@@ -1,0 +1,89 @@
+{
+  "letterbox": true,
+  "shots": [
+    {
+      "anchor": "player",
+      "transition": "fade",
+      "camera": {
+        "from": [
+          3,
+          3,
+          6
+        ],
+        "to": [
+          2,
+          6,
+          12
+        ],
+        "duration": 7,
+        "look": "player",
+        "above_ground": 2
+      },
+      "during": [
+        {
+          "at": 0.8,
+          "line": {
+            "text": "greenfield.scene.ending_justice.0",
+            "duration": 5.6
+          }
+        }
+      ]
+    },
+    {
+      "anchor": "player",
+      "transition": "fade",
+      "camera": {
+        "from": [
+          -8,
+          8,
+          10
+        ],
+        "to": [
+          -14,
+          16,
+          20
+        ],
+        "duration": 7,
+        "look": "player",
+        "above_ground": 2
+      },
+      "during": [
+        {
+          "at": 0.8,
+          "line": {
+            "text": "greenfield.scene.ending_justice.1",
+            "duration": 5.6
+          }
+        }
+      ]
+    },
+    {
+      "anchor": "player",
+      "transition": "fade",
+      "camera": {
+        "from": [
+          0,
+          22,
+          26
+        ],
+        "to": [
+          0,
+          40,
+          40
+        ],
+        "duration": 8,
+        "look": "player",
+        "above_ground": 2
+      },
+      "during": [
+        {
+          "at": 0.8,
+          "line": {
+            "text": "greenfield.scene.ending_justice.2",
+            "duration": 6.6
+          }
+        }
+      ]
+    }
+  ]
+}

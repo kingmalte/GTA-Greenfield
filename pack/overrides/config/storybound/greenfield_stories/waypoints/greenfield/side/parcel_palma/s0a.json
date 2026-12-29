@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.side/parcel_palma.s0.w0",
+  "target": {
+    "pos": [
+      4865,
+      71,
+      790
+    ]
+  },
+  "quest": "greenfield:side/parcel_palma",
+  "stage": "s0"
+}

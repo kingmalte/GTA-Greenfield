@@ -1,0 +1,204 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 1,
+  "title": "greenfield.quest.side/tapes.title",
+  "text": {
+    "active": "greenfield.quest.side/tapes.active",
+    "completed": "greenfield.quest.side/tapes.completed",
+    "failed": "greenfield.quest.side/tapes.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "log": "greenfield.quest.side/tapes.log",
+      "objectives": [
+        {
+          "id": "t1",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2493,
+                69,
+                -2087
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t1"
+        },
+        {
+          "id": "t2",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                2718,
+                69,
+                -671
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t2"
+        },
+        {
+          "id": "t3",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                3584,
+                72,
+                -234
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t3"
+        },
+        {
+          "id": "t4",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4052,
+                72,
+                1817
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t4"
+        },
+        {
+          "id": "t5",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -90,
+                73,
+                -980
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t5"
+        },
+        {
+          "id": "t6",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                -2600,
+                74,
+                747
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t6"
+        },
+        {
+          "id": "t7",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4472,
+                75,
+                -1521
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t7"
+        },
+        {
+          "id": "t8",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                1279,
+                75,
+                30
+              ],
+              "radius": 11
+            }
+          },
+          "text": "greenfield.quest.side/tapes.t8"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/tapes/s0t1",
+        "greenfield:side/tapes/s0t2",
+        "greenfield:side/tapes/s0t3",
+        "greenfield:side/tapes/s0t4",
+        "greenfield:side/tapes/s0t5",
+        "greenfield:side/tapes/s0t6",
+        "greenfield:side/tapes/s0t7",
+        "greenfield:side/tapes/s0t8"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m02",
+      "state": "completed"
+    }
+  },
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_tapes_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_tapes_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "run_command",
+      "command": "streetlife owncar @s suv"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 8000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/tapes.passed",
+    "failed": "greenfield.quest.side/tapes.lost"
+  },
+  "on_start": [
+    {
+      "type": "wait",
+      "seconds": 1
+    },
+    {
+      "type": "run_command",
+      "command": "storybound quest track @s"
+    },
+    {
+      "type": "run_command",
+      "command": "storybound quest track @s greenfield:m03"
+    }
+  ]
+}

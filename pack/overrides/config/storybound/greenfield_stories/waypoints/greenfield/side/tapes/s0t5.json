@@ -1,0 +1,23 @@
+{
+  "name": "greenfield.quest.side/tapes.w5",
+  "target": {
+    "pos": [
+      -90,
+      73,
+      -980
+    ]
+  },
+  "quest": "greenfield:side/tapes",
+  "stage": "s0",
+  "color": "#C79A2B",
+  "marker": "question",
+  "conditions": {
+    "type": "not",
+    "condition": {
+      "type": "flag",
+      "key": "greenfield:tape_5",
+      "scope": "party",
+      "value": true
+    }
+  }
+}

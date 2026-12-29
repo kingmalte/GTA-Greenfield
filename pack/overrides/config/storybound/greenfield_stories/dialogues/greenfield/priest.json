@@ -1,0 +1,38 @@
+{
+  "participants": {
+    "priest": {
+      "type": "bound",
+      "name": "greenfield.npc.priest"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.priest.n0",
+      "next": "n1"
+    },
+    "n1_0_0": {
+      "type": "line",
+      "speaker": "priest",
+      "text": "greenfield.dialogue.priest.n1_0_0",
+      "next": "@end"
+    },
+    "n1": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.priest.n1.o0",
+          "next": "n1_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.priest.n1.o1",
+          "next": "@end"
+        }
+      ]
+    }
+  }
+}

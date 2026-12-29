@@ -1,0 +1,68 @@
+{
+  "letterbox": true,
+  "skippable": true,
+  "shots": [
+    {
+      "anchor": "player",
+      "camera": {
+        "from": [
+          0,
+          26,
+          -30
+        ],
+        "to": [
+          4,
+          15,
+          -18
+        ],
+        "duration": 6,
+        "above_ground": 3
+      },
+      "during": [
+        {
+          "at": 0.8,
+          "title": {
+            "text": "greenfield.scene.arrival.city",
+            "subtitle": "greenfield.scene.arrival.place"
+          }
+        },
+        {
+          "at": 3.6,
+          "line": {
+            "speaker": "greenfield.npc.danny",
+            "text": "greenfield.scene.arrival.l0",
+            "duration": 4
+          }
+        }
+      ]
+    },
+    {
+      "anchor": "player",
+      "transition": "fade",
+      "camera": {
+        "from": [
+          -7,
+          5,
+          9
+        ],
+        "to": [
+          -3,
+          2.2,
+          5
+        ],
+        "duration": 6.5,
+        "look": "player",
+        "above_ground": 1
+      },
+      "during": [
+        {
+          "at": 0.6,
+          "line": {
+            "text": "greenfield.scene.arrival.l1",
+            "duration": 5.2
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1404 @@
+{
+  "participants": {
+    "phone": {
+      "type": "virtual",
+      "name": "greenfield.npc.phone"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "phone",
+      "text": "greenfield.dialogue.phone.job.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.phone.job.n1.o0",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m01",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m01",
+                    "state": "active"
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m01_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m01",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m01",
+              "state": "active"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s start"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.phone.job.n1.o1",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m02",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m02",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m02",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m02_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m02",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m02",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m02",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s cemetery"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o2",
+          "text": "greenfield.dialogue.phone.job.n1.o2",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m03",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m03",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m03",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m03_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m03",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m03",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m03",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s blue_dot_pawn"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o3",
+          "text": "greenfield.dialogue.phone.job.n1.o3",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m04",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m04",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m04",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m04_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m04",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m04",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m04",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s ll_customs"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o4",
+          "text": "greenfield.dialogue.phone.job.n1.o4",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m05",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m05",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m05",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m05_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m05",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m05",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m05",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s ll_customs"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o5",
+          "text": "greenfield.dialogue.phone.job.n1.o5",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m06",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m06",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m06",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m06_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m06",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m06",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m06",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s rockwell_pier"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o6",
+          "text": "greenfield.dialogue.phone.job.n1.o6",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m07",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m07",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m07",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m07_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m07",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m07",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m07",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s geu_library"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o7",
+          "text": "greenfield.dialogue.phone.job.n1.o7",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m08",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m08",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m08",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m08_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m08",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m08",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m08",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s highway_patrol"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o8",
+          "text": "greenfield.dialogue.phone.job.n1.o8",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m09",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m09",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m09",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m09_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m09",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m09",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m09",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s rockwell_pier"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o9",
+          "text": "greenfield.dialogue.phone.job.n1.o9",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m10",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m10",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m10",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m10_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m10",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m10",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m10",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s palma_police"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o10",
+          "text": "greenfield.dialogue.phone.job.n1.o10",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m11",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m11",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m11",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m11_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m11",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m11",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m11",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s garage"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o11",
+          "text": "greenfield.dialogue.phone.job.n1.o11",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m12",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m12",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m12",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m12_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m12",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m12",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m12",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s tnt_gunshop"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o12",
+          "text": "greenfield.dialogue.phone.job.n1.o12",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m13",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m13",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m13",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m13_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m13",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m13",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m13",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s blue_dot_pawn"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o13",
+          "text": "greenfield.dialogue.phone.job.n1.o13",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m14",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m14",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m14",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m14_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m14",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m14",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m14",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s eastport"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o14",
+          "text": "greenfield.dialogue.phone.job.n1.o14",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m15",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m15",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m15",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m15_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m15",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m15",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m15",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s eastport"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o15",
+          "text": "greenfield.dialogue.phone.job.n1.o15",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m16",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m16",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m16",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m16_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m16",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m16",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m16",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s civic_center"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o16",
+          "text": "greenfield.dialogue.phone.job.n1.o16",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m17",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m17",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m17",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m17_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m17",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m17",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m17",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s refinery"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o17",
+          "text": "greenfield.dialogue.phone.job.n1.o17",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m18",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m18",
+                    "state": "active"
+                  },
+                  {
+                    "type": "not",
+                    "condition": {
+                      "type": "quest",
+                      "quest": "greenfield:m18",
+                      "stage": "s0"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m18_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m18",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m18",
+              "state": "active"
+            },
+            {
+              "type": "set_quest_stage",
+              "quest": "greenfield:m18",
+              "stage": "s1"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s airport_police"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o18",
+          "text": "greenfield.dialogue.phone.job.n1.o18",
+          "conditions": {
+            "type": "any",
+            "conditions": [
+              {
+                "type": "quest",
+                "quest": "greenfield:m19",
+                "state": "failed"
+              },
+              {
+                "type": "all",
+                "conditions": [
+                  {
+                    "type": "quest",
+                    "quest": "greenfield:m19",
+                    "state": "active"
+                  }
+                ]
+              }
+            ]
+          },
+          "actions": [
+            {
+              "type": "run_command",
+              "command": "streetlife cancel m19_"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m19",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:m19",
+              "state": "active"
+            },
+            {
+              "type": "run_command",
+              "command": "streetlife tp @s cemetery"
+            },
+            {
+              "type": "give_item",
+              "item": "streetlife:medkit",
+              "count": 1
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o19",
+          "text": "greenfield.dialogue.phone.job.n1.o19",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/parcel_palma",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/parcel_palma",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o20",
+          "text": "greenfield.dialogue.phone.job.n1.o20",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/parcel_library",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/parcel_library",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o21",
+          "text": "greenfield.dialogue.phone.job.n1.o21",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/parcel_airport",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/parcel_airport",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o22",
+          "text": "greenfield.dialogue.phone.job.n1.o22",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/race_palma",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/race_palma",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o23",
+          "text": "greenfield.dialogue.phone.job.n1.o23",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/race_westwood",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/race_westwood",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o24",
+          "text": "greenfield.dialogue.phone.job.n1.o24",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/race_ashfield",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/race_ashfield",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o25",
+          "text": "greenfield.dialogue.phone.job.n1.o25",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/list",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/list",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o26",
+          "text": "greenfield.dialogue.phone.job.n1.o26",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/hit_motel",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_motel",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o27",
+          "text": "greenfield.dialogue.phone.job.n1.o27",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/hit_hardcore",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_hardcore",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o28",
+          "text": "greenfield.dialogue.phone.job.n1.o28",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/hit_springfield",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_springfield",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o29",
+          "text": "greenfield.dialogue.phone.job.n1.o29",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/hit_gamma",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_gamma",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o30",
+          "text": "greenfield.dialogue.phone.job.n1.o30",
+          "conditions": {
+            "type": "quest",
+            "quest": "greenfield:side/masts",
+            "state": "active"
+          },
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/masts",
+              "state": "failed"
+            }
+          ],
+          "next": "@end"
+        },
+        {
+          "id": "o31",
+          "text": "greenfield.dialogue.phone.job.n1.o31",
+          "next": "@end"
+        }
+      ]
+    }
+  },
+  "broadcast": false,
+  "camera": "off"
+}

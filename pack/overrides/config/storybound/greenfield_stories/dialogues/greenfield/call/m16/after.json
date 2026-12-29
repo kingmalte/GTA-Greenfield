@@ -1,0 +1,26 @@
+{
+  "participants": {
+    "whitlock": {
+      "type": "virtual",
+      "name": "greenfield.npc.whitlock",
+      "portrait": "streetlife:textures/portrait/whitlock.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "whitlock",
+      "text": "greenfield.dialogue.call.m16.after.n0",
+      "next": "n1"
+    },
+    "n1": {
+      "type": "line",
+      "speaker": "player",
+      "text": "greenfield.dialogue.call.m16.after.n1",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

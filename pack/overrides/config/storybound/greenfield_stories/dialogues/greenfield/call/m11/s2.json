@@ -1,0 +1,20 @@
+{
+  "participants": {
+    "rosa": {
+      "type": "virtual",
+      "name": "greenfield.npc.rosa",
+      "portrait": "streetlife:textures/portrait/rosa.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "rosa",
+      "text": "greenfield.dialogue.call.m11.s2.n0",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

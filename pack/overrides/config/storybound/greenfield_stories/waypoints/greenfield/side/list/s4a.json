@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.quest.side/list.s4.w0",
+  "target": {
+    "pos": [
+      4822.5,
+      70,
+      -25.5
+    ]
+  },
+  "quest": "greenfield:side/list",
+  "stage": "s4"
+}

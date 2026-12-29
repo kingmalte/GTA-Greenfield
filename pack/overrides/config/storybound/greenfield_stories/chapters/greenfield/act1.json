@@ -1,0 +1,37 @@
+{
+  "title": "greenfield.chapter.act1",
+  "order": 1,
+  "icon": "streetlife:car_key",
+  "nodes": [
+    {
+      "type": "quest",
+      "id": "greenfield:m01",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m02",
+      "x": 240,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m03",
+      "x": 440,
+      "y": 40
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m04",
+      "x": 40,
+      "y": 130
+    },
+    {
+      "type": "quest",
+      "id": "greenfield:m05",
+      "x": 240,
+      "y": 130
+    }
+  ]
+}

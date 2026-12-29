@@ -1,0 +1,107 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 1,
+  "title": "greenfield.quest.m19.title",
+  "text": {
+    "active": "greenfield.quest.m19.active",
+    "completed": "greenfield.quest.m19.completed",
+    "failed": "greenfield.quest.m19.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m19/s0"
+          },
+          "text": "greenfield.quest.m19.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m19/s0"
+      ],
+      "log": "greenfield.quest.m19.s0.log"
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m18",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m19_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m19_"
+    },
+    {
+      "type": "fade",
+      "in": 1,
+      "stay": 2,
+      "out": 1
+    },
+    {
+      "type": "wait",
+      "seconds": 1.5
+    },
+    {
+      "type": "title",
+      "title": "greenfield.title.end",
+      "subtitle": "greenfield.title.end.sub",
+      "fade_in": 10,
+      "stay": 120,
+      "fade_out": 20
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "title",
+      "title": "greenfield.title.end2",
+      "subtitle": "greenfield.title.end2.sub",
+      "fade_in": 10,
+      "stay": 100,
+      "fade_out": 20
+    },
+    {
+      "type": "show_tip",
+      "text": "greenfield.tip.map"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 1000"
+      }
+    ],
+    "claim": false
+  }
+}

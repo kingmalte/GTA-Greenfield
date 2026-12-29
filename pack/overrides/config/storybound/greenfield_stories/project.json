@@ -1,0 +1,14 @@
+{
+  "title": "Greenfield Stories: Blutgeld",
+  "enabled": true,
+  "source_language": "de_de",
+  "languages": [
+    "de_de",
+    "en_us"
+  ],
+  "namespace": "greenfield",
+  "track_given_quests": true,
+  "difficulty": {
+    "style": "stars"
+  }
+}

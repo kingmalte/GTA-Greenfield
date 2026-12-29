@@ -206,7 +206,8 @@ public class PersonEntity extends PathfinderMob {
         boolean hit = super.hurt(source, amount);
         if (hit && !level().isClientSide) {
             if (source.getEntity() instanceof ServerPlayer p) {
-                if (isDeadOrDying()) Wanted.crime(p, isSwat() || isCop() ? Wanted.Crime.KILL_COP : isGangster() ? Wanted.Crime.KILL_GANGSTER : Wanted.Crime.KILL_CIVILIAN, position());
+                if (isGangster() && Missions.isMissionEntity(this)) { /* nobody calls the police */ }
+                else if (isDeadOrDying()) Wanted.crime(p, isSwat() || isCop() ? Wanted.Crime.KILL_COP : isGangster() ? Wanted.Crime.KILL_GANGSTER : Wanted.Crime.KILL_CIVILIAN, position());
                 else Wanted.crime(p, isCop() ? Wanted.Crime.HURT_COP : isGangster() ? Wanted.Crime.GUNFIRE : Wanted.Crime.HURT_CIVILIAN, position());
                 if (!isCivilian() && !p.isCreative()) setTarget(p);
             }

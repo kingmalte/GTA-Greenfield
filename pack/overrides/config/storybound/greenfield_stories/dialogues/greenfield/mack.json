@@ -1,0 +1,190 @@
+{
+  "participants": {
+    "mack": {
+      "type": "bound",
+      "name": "greenfield.npc.mack"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n0",
+      "next": "n1"
+    },
+    "n1_0_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n1_0_0",
+      "next": "@end"
+    },
+    "n1_1_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n1_1_0",
+      "next": "@end"
+    },
+    "n1_2_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n1_2_0",
+      "next": "@end"
+    },
+    "n1_3_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n1_3_0",
+      "next": "@end"
+    },
+    "n1_4_0": {
+      "type": "line",
+      "speaker": "mack",
+      "text": "greenfield.dialogue.mack.n1_4_0",
+      "next": "@end"
+    },
+    "n1": {
+      "type": "choice",
+      "options": [
+        {
+          "id": "o0",
+          "text": "greenfield.dialogue.mack.n1.o0",
+          "conditions": [
+            {
+              "type": "quest",
+              "quest": "greenfield:m03",
+              "state": "completed"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/hit_motel",
+                "state": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_motel",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_motel",
+              "state": "active"
+            }
+          ],
+          "next": "n1_0_0"
+        },
+        {
+          "id": "o1",
+          "text": "greenfield.dialogue.mack.n1.o1",
+          "conditions": [
+            {
+              "type": "quest",
+              "quest": "greenfield:m06",
+              "state": "completed"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/hit_hardcore",
+                "state": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_hardcore",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_hardcore",
+              "state": "active"
+            }
+          ],
+          "next": "n1_1_0"
+        },
+        {
+          "id": "o2",
+          "text": "greenfield.dialogue.mack.n1.o2",
+          "conditions": [
+            {
+              "type": "quest",
+              "quest": "greenfield:m15",
+              "state": "completed"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/hit_springfield",
+                "state": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_springfield",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_springfield",
+              "state": "active"
+            }
+          ],
+          "next": "n1_2_0"
+        },
+        {
+          "id": "o3",
+          "text": "greenfield.dialogue.mack.n1.o3",
+          "conditions": [
+            {
+              "type": "quest",
+              "quest": "greenfield:m15",
+              "state": "completed"
+            },
+            {
+              "type": "not",
+              "condition": {
+                "type": "quest",
+                "quest": "greenfield:side/hit_gamma",
+                "state": "active"
+              }
+            }
+          ],
+          "actions": [
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_gamma",
+              "state": "unknown"
+            },
+            {
+              "type": "set_quest_state",
+              "quest": "greenfield:side/hit_gamma",
+              "state": "active"
+            }
+          ],
+          "next": "n1_3_0"
+        },
+        {
+          "id": "o4",
+          "text": "greenfield.dialogue.mack.n1.o4",
+          "next": "n1_4_0"
+        },
+        {
+          "id": "o5",
+          "text": "greenfield.dialogue.mack.n1.o5",
+          "next": "@end"
+        }
+      ]
+    }
+  }
+}

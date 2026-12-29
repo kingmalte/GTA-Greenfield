@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.side/masts.s2.w0",
+  "target": {
+    "pos": [
+      1868,
+      84,
+      -562
+    ]
+  },
+  "quest": "greenfield:side/masts",
+  "stage": "s2",
+  "radius": 16
+}

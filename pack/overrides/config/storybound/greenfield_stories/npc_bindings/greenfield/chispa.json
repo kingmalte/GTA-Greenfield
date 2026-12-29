@@ -1,0 +1,39 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_chispa"
+  },
+  "display_name": "greenfield.npc.chispa",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m04/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m04",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m05/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m05",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:chispa"
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:chispa",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

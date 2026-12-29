@@ -1,0 +1,66 @@
+{
+  "entity": {
+    "type": "streetlife:npc",
+    "tag": "npc_mack"
+  },
+  "display_name": "greenfield.npc.mack",
+  "dialogues": [
+    {
+      "dialogue": "greenfield:m03/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m03",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m03/s3",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m03",
+        "stage": "s3"
+      }
+    },
+    {
+      "dialogue": "greenfield:m06/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m06",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m09/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m09",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:m13/s0",
+      "priority": 50,
+      "conditions": {
+        "type": "quest",
+        "quest": "greenfield:m13",
+        "stage": "s0"
+      }
+    },
+    {
+      "dialogue": "greenfield:mack"
+    }
+  ],
+  "invulnerable": true,
+  "movement": "stay",
+  "override_interact": true,
+  "chatter": {
+    "phrases": "greenfield:mack",
+    "radius": 7,
+    "min_interval": 18,
+    "max_interval": 45
+  }
+}

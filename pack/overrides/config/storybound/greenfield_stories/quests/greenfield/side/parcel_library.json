@@ -1,0 +1,93 @@
+{
+  "category": "side",
+  "scope": "party",
+  "difficulty": 1,
+  "title": "greenfield.quest.side/parcel_library.title",
+  "text": {
+    "active": "greenfield.quest.side/parcel_library.active",
+    "completed": "greenfield.quest.side/parcel_library.completed",
+    "failed": "greenfield.quest.side/parcel_library.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                2250,
+                69,
+                -450
+              ],
+              "radius": 16
+            }
+          },
+          "text": "greenfield.quest.side/parcel_library.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_parcel_library_clock timer 150 streetlife.timer"
+        },
+        {
+          "type": "give_item",
+          "item": "streetlife:package",
+          "count": 1
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/parcel_library/s0a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_parcel_library_"
+    },
+    {
+      "type": "run_command",
+      "command": "clear @s streetlife:package 1"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_parcel_library_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "run_command",
+      "command": "clear @s streetlife:package 1"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 350"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/parcel_library.passed",
+    "failed": "greenfield.quest.side/parcel_library.lost"
+  },
+  "repeatable": true
+}

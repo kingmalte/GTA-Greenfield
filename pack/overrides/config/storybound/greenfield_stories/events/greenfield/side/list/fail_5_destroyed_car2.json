@@ -1,0 +1,16 @@
+{
+  "trigger": {
+    "type": "custom",
+    "id": "streetlife:destroyed/side_list_car2"
+  },
+  "conditions": {
+    "type": "quest",
+    "quest": "greenfield:side/list",
+    "stage": "s5"
+  },
+  "actions": {
+    "type": "set_quest_state",
+    "quest": "greenfield:side/list",
+    "state": "failed"
+  }
+}

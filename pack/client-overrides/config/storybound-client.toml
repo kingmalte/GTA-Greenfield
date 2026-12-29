@@ -1,0 +1,4 @@
+# The tracker stands below Streetlife's money and stars.
+[hud]
+	questTrackerCorner = "TOP_RIGHT"
+	questTrackerOffsetY = 70

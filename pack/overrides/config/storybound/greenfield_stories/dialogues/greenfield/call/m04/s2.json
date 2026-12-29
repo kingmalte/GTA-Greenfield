@@ -1,0 +1,20 @@
+{
+  "participants": {
+    "chispa": {
+      "type": "virtual",
+      "name": "greenfield.npc.chispa",
+      "portrait": "streetlife:textures/portrait/chispa.png"
+    }
+  },
+  "start": "n0",
+  "nodes": {
+    "n0": {
+      "type": "line",
+      "speaker": "chispa",
+      "text": "greenfield.dialogue.call.m04.s2.n0",
+      "next": "@end"
+    }
+  },
+  "presentation": "hud",
+  "broadcast": false
+}

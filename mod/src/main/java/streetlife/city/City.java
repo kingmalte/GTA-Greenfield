@@ -124,6 +124,7 @@ public final class City {
     // --- wasted and busted ---
 
     public static void wasted(ServerPlayer player) {
+        Streetlife.LOG.info("{} was wasted at {}", player.getScoreboardName(), player.blockPosition().toShortString());
         PlayerState s = PlayerState.of(player);
         s.wasted++;
         long bill = Math.min(5000, s.money / 10);
@@ -134,6 +135,7 @@ public final class City {
     }
 
     public static void busted(ServerPlayer player) {
+        Streetlife.LOG.info("{} was busted at {}", player.getScoreboardName(), player.blockPosition().toShortString());
         PlayerState s = PlayerState.of(player);
         s.busted++;
         long fine = Math.min(8000, s.money * 15 / 100);

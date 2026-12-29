@@ -1,0 +1,238 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 4,
+  "title": "greenfield.quest.m16.title",
+  "text": {
+    "active": "greenfield.quest.m16.active",
+    "completed": "greenfield.quest.m16.completed",
+    "failed": "greenfield.quest.m16.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m16/s0"
+          },
+          "text": "greenfield.quest.m16.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m16/s0"
+      ]
+    },
+    {
+      "id": "s1",
+      "log": "greenfield.quest.m16.s1.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:held/m16_s1"
+          },
+          "text": "greenfield.quest.m16.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m16_s1 hold -440 69 -1092 14 40 streetlife.hold.hack"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m16/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/m16_car"
+          },
+          "text": "greenfield.quest.m16.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m16_car delivery limo -68 69 -1115 0 -2284 69 -124 12"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m16/s2"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m16/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:wanted_cleared"
+          },
+          "text": "greenfield.quest.m16.s3.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m16.s3.h0",
+              "after": 45
+            },
+            {
+              "text": "greenfield.quest.m16.s3.h1",
+              "after": 90
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 3"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/m16_car"
+          },
+          "text": "greenfield.quest.m16.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m16/s4"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m16/s4a"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m15",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m16",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_start": [
+    {
+      "type": "title",
+      "title": "greenfield.title.act4",
+      "subtitle": "greenfield.title.act4.sub",
+      "fade_in": 10,
+      "stay": 70,
+      "fade_out": 20
+    },
+    {
+      "type": "give_document",
+      "document": "greenfield:herald_4"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m16_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m16_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 3
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:phone",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 1.6
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:call/m16/after"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 8000"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m16.passed",
+    "failed": "greenfield.quest.m16.lost"
+  }
+}

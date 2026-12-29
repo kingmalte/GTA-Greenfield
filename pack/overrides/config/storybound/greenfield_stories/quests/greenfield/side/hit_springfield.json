@@ -1,0 +1,73 @@
+{
+  "category": "contract",
+  "scope": "party",
+  "difficulty": 4,
+  "title": "greenfield.quest.side/hit_springfield.title",
+  "text": {
+    "active": "greenfield.quest.side/hit_springfield.active",
+    "completed": "greenfield.quest.side/hit_springfield.completed",
+    "failed": "greenfield.quest.side/hit_springfield.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/side_hit_springfield_s0_a"
+          },
+          "text": "greenfield.quest.side/hit_springfield.s0.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order side_hit_springfield_s0_a squad gangster 7 \"ak47,ump45,uzi\" \"syndicate_1,syndicate_2\" -2186 69 -1375 10"
+        }
+      ],
+      "waypoints": [
+        "greenfield:side/hit_springfield/s0a"
+      ]
+    }
+  ],
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_springfield_"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel side_hit_springfield_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 2600"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.side/hit_springfield.passed",
+    "failed": "greenfield.quest.side/hit_springfield.lost"
+  },
+  "repeatable": true
+}

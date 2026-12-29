@@ -1,0 +1,208 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 3,
+  "title": "greenfield.quest.m07.title",
+  "text": {
+    "active": "greenfield.quest.m07.active",
+    "completed": "greenfield.quest.m07.completed",
+    "failed": "greenfield.quest.m07.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m07/s0"
+          },
+          "text": "greenfield.quest.m07.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m07/s0"
+      ]
+    },
+    {
+      "id": "s1",
+      "log": "greenfield.quest.m07.s1.log",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:cleared/m07_s1_a"
+          },
+          "text": "greenfield.quest.m07.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m07_s1_a squad gangster 5 \"uzi,hk_mp5a5,glock_17\" \"syndicate_1,syndicate_2\" 4219 68 390 8"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m07/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/m07_car"
+          },
+          "text": "greenfield.quest.m07.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m07_car delivery van 4219 68 390 0 2132 69 287 14"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m07/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:wanted_cleared"
+          },
+          "text": "greenfield.quest.m07.s3.o0",
+          "hints": [
+            {
+              "text": "greenfield.quest.m07.s3.h0",
+              "after": 45
+            },
+            {
+              "text": "greenfield.quest.m07.s3.h1",
+              "after": 90
+            }
+          ]
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife wanted @s atleast 2"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m07/s3"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:delivered/m07_car"
+          },
+          "text": "greenfield.quest.m07.s4.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m07/s4a"
+      ]
+    },
+    {
+      "id": "s5",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m07/s5"
+          },
+          "text": "greenfield.quest.m07.s5.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m07/s5"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m06",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m07",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m07_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m07_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 3500"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m07.passed",
+    "failed": "greenfield.quest.m07.lost"
+  }
+}

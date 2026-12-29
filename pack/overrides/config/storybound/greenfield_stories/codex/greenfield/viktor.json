@@ -1,0 +1,15 @@
+{
+  "category": "characters",
+  "title": "greenfield.codex.viktor",
+  "sections": [
+    {
+      "id": "s0",
+      "unlock": {
+        "on": [
+          "manual"
+        ]
+      }
+    }
+  ],
+  "show_kills": false
+}

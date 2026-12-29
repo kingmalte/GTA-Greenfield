@@ -34,17 +34,28 @@ neoForge {
     runs {
         client {
             client()
-            gameDirectory = project.file('run/client')
+            gameDirectory = project.file("run/client${project.findProperty('slot') ?: ''}") // -Pslot=2: a second one at the same time
             // ./gradlew runClient -Ptour=<file> plays a script, see streetlife.test.client.Tour
             if (project.hasProperty('tour')) {
                 systemProperty 'streetlife.tour', file(tour).absolutePath
-                programArguments.addAll '--quickPlaySingleplayer', 'greenfield', '--username', 'Tester', '--width', '1280', '--height', '720'
+                systemProperty 'storybound.folder', project.file('../pack/overrides/config/storybound').absolutePath
+                programArguments.addAll '--username', 'Tester', '--width', '1280', '--height', '720'
+                if (project.hasProperty('title')) systemProperty 'streetlife.tour.title', 'true' // begins on the title screen
+                else programArguments.addAll '--quickPlaySingleplayer', 'greenfield'
             }
         }
         server {
             server()
             gameDirectory = project.file('run/server')
             programArgument '--nogui'
+        }
+        // ./gradlew runValidateStory: with Storybound's jar in run/validate/mods, checks the campaign and stops.
+        validateStory {
+            server()
+            gameDirectory = project.file('run/validate')
+            programArgument '--nogui'
+            systemProperty 'storybound.validate', 'true'
+            systemProperty 'storybound.folder', project.file('../pack/overrides/config/storybound').absolutePath
         }
         gameTestServer {
             type = 'gameTestServer'

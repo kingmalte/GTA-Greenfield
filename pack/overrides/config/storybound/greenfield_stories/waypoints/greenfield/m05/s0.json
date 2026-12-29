@@ -1,0 +1,12 @@
+{
+  "name": "greenfield.npc.chispa",
+  "target": {
+    "pos": [
+      4396.5,
+      67,
+      486.5
+    ]
+  },
+  "quest": "greenfield:m05",
+  "stage": "s0"
+}

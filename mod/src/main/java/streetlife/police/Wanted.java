@@ -17,6 +17,7 @@ import streetlife.city.City;
 import streetlife.data.PlayerState;
 import streetlife.net.Net;
 import streetlife.person.PersonEntity;
+import streetlife.story.Missions;
 import streetlife.story.StoryBridge;
 
 /** Crimes add heat, heat makes stars, stars bring police. */
@@ -66,6 +67,8 @@ public final class Wanted {
         if (crime == Crime.GUNFIRE) {
             if (s.gunfireCooldown > 0) return;
             s.gunfireCooldown = 30;
+            // A fight that belongs to a mission is between the player and the gang.
+            if (!player.serverLevel().getEntitiesOfClass(PersonEntity.class, player.getBoundingBox().inflate(64, 32, 64), p -> p.isAlive() && p.isGangster() && Missions.isMissionEntity(p)).isEmpty()) return;
         }
         boolean cop = crime == Crime.KILL_COP || crime == Crime.HURT_COP || crime == Crime.ROBBERY || crime == Crime.STEAL_POLICE_CAR;
         if (!cop && !witnessed(player, crime, where)) return;
@@ -145,6 +148,8 @@ public final class Wanted {
         boolean close = false;
         double reach = car == null ? 2.6 : 3.4;
         if (catchable) for (PersonEntity c : cops) if (!c.isPassenger() && c.distanceToSqr(player) < reach * reach) close = true;
+        // Nobody is arrested in the middle of a conversation.
+        if (close && !player.serverLevel().getEntitiesOfClass(PersonEntity.class, player.getBoundingBox().inflate(8), p -> p.isStoryNpc() && StoryBridge.talking(p)).isEmpty()) return;
         s.bustTicks = close ? s.bustTicks + 1 : Math.max(0, s.bustTicks - 3);
         if (s.bustTicks >= Config.BUST_SECONDS.get() * 20) City.busted(player);
     }

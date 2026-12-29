@@ -1,0 +1,324 @@
+{
+  "category": "main",
+  "scope": "party",
+  "difficulty": 2,
+  "title": "greenfield.quest.m05.title",
+  "text": {
+    "active": "greenfield.quest.m05.active",
+    "completed": "greenfield.quest.m05.completed",
+    "failed": "greenfield.quest.m05.failed"
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "objectives": [
+        {
+          "id": "talk",
+          "trigger": {
+            "type": "dialogue_ended",
+            "dialogue": "greenfield:m05/s0"
+          },
+          "text": "greenfield.quest.m05.s0.o0"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s0"
+      ]
+    },
+    {
+      "id": "s1",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "custom",
+            "id": "streetlife:entered/m05_car"
+          },
+          "text": "greenfield.quest.m05.s1.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m05_car car sports 4396 67 482 90"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s1a"
+      ]
+    },
+    {
+      "id": "s2",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                656
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s2.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "run_command",
+          "command": "streetlife order m05_clock timer 300 streetlife.timer"
+        },
+        {
+          "type": "play_sound",
+          "sound": "streetlife:phone",
+          "pitch": 1.0
+        },
+        {
+          "type": "wait",
+          "seconds": 1.6
+        },
+        {
+          "type": "start_dialogue",
+          "dialogue": "greenfield:call/m05/s2"
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s2a"
+      ]
+    },
+    {
+      "id": "s3",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                5170,
+                72,
+                656
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s3.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s3a"
+      ]
+    },
+    {
+      "id": "s4",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                5170,
+                72,
+                936
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s4.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s4a"
+      ]
+    },
+    {
+      "id": "s5",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                936
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s5.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s5a"
+      ]
+    },
+    {
+      "id": "s6",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4918,
+                72,
+                656
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s6.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s6a"
+      ]
+    },
+    {
+      "id": "s7",
+      "objectives": [
+        {
+          "id": "o0",
+          "trigger": {
+            "type": "area_entered",
+            "area": {
+              "center": [
+                4396,
+                67,
+                482
+              ],
+              "radius": 13
+            }
+          },
+          "text": "greenfield.quest.m05.s7.o0"
+        }
+      ],
+      "on_enter": [
+        {
+          "type": "play_sound",
+          "sound": "streetlife:star",
+          "pitch": 1.2
+        }
+      ],
+      "waypoints": [
+        "greenfield:m05/s7a"
+      ]
+    }
+  ],
+  "start": {
+    "trigger": {
+      "type": "quest_state_changed",
+      "quest": "greenfield:m04",
+      "state": "completed"
+    }
+  },
+  "fail_when": [
+    {
+      "type": "flag",
+      "key": "streetlife:failed",
+      "scope": "player"
+    },
+    {
+      "type": "not",
+      "condition": {
+        "type": "quest",
+        "quest": "greenfield:m05",
+        "stage": "s0"
+      }
+    }
+  ],
+  "on_failed": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m05_"
+    },
+    {
+      "type": "wait",
+      "seconds": 8
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:phone/job"
+    }
+  ],
+  "on_complete": [
+    {
+      "type": "run_command",
+      "command": "streetlife cancel m05_"
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:passed",
+      "pitch": 1.0
+    },
+    {
+      "type": "run_command",
+      "command": "streetlife owncar @s muscle"
+    },
+    {
+      "type": "wait",
+      "seconds": 4
+    },
+    {
+      "type": "play_sound",
+      "sound": "streetlife:phone",
+      "pitch": 1.0
+    },
+    {
+      "type": "wait",
+      "seconds": 1.6
+    },
+    {
+      "type": "start_dialogue",
+      "dialogue": "greenfield:call/m05/after"
+    }
+  ],
+  "rewards": {
+    "actions": [
+      {
+        "type": "run_command",
+        "command": "streetlife money @s add 2500"
+      }
+    ],
+    "claim": false
+  },
+  "screen_text": {
+    "completed": "greenfield.quest.m05.passed",
+    "failed": "greenfield.quest.m05.lost"
+  }
+}

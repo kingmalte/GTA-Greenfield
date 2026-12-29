@@ -1,0 +1,5 @@
+{
+  "type": "bool",
+  "scope": "party",
+  "description": "The player took Whitlock's money."
+}

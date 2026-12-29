@@ -1,0 +1,13 @@
+{
+  "name": "greenfield.quest.side/list.s1.w0",
+  "target": {
+    "pos": [
+      4396,
+      67,
+      482
+    ]
+  },
+  "quest": "greenfield:side/list",
+  "stage": "s1",
+  "color": "#7FD67A"
+}
