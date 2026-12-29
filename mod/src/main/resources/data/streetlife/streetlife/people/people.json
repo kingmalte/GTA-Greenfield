@@ -1,0 +1,20 @@
+{
+  "rosa": {"name": "Rosa Delgado", "skin": "rosa", "pos": [2138.5, 69, 283.5], "yaw": -90},
+  "mack": {"name": "Mack Brannigan", "skin": "mack", "pos": [3004.5, 69, 296.5], "yaw": -90},
+  "chispa": {"name": "Luis \"Chispa\" Ortega", "skin": "chispa", "pos": [4396.5, 67, 486.5], "yaw": 180},
+  "yuki": {"name": "Yuki Tanabe", "skin": "yuki", "pos": [2250.5, 69, -453.5], "yaw": 0},
+  "hale": {"name": "Captain Eleanor Hale", "skin": "hale", "pos": [4700.5, 74, 1030.5], "yaw": 90},
+  "priest": {"name": "Father Tobias", "skin": "priest", "pos": [3401.5, 75, 846.5], "yaw": 0},
+  "clerk_guns_galore": {"name": "Earl", "skin": "clerk_1", "pos": [3084.5, 69, 435.5], "yaw": 180, "shop": "guns"},
+  "clerk_tnt": {"name": "Dynamite Dora", "skin": "clerk_3", "pos": [-2105.5, 69, 209.5], "yaw": 0, "shop": "guns"},
+  "clerk_autozoom": {"name": "Slick Vinnie", "skin": "clerk_2", "pos": [3077.5, 69, 364.5], "yaw": -90, "shop": "cars"},
+  "clerk_ll_customs": {"name": "Paco", "skin": "civ_8", "pos": [4400.5, 67, 484.5], "yaw": 180, "shop": "workshop"},
+  "clerk_garage": {"name": "Benny", "skin": "civ_7", "pos": [2138.5, 69, 277.5], "yaw": -90, "shop": "workshop"},
+  "clerk_ez_wash": {"name": "Gwen", "skin": "clerk_3", "pos": [4869.5, 75, -812.5], "yaw": 0, "shop": "workshop"},
+  "clerk_dunns": {"name": "Dunn", "skin": "clerk_1", "pos": [-2282.5, 69, -126.5], "yaw": 0, "shop": "workshop"},
+  "clerk_burger_palma": {"name": "Tyler", "skin": "clerk_2", "pos": [4880.5, 71, 801.5], "yaw": 90, "shop": "food"},
+  "clerk_burger_airport": {"name": "Maggie", "skin": "clerk_2", "pos": [3308.5, 77, -1658.5], "yaw": 0, "shop": "food"},
+  "doctor_moss": {"name": "Dr. Okafor", "skin": "doctor", "pos": [4095.5, 67, 627.5], "yaw": -90, "shop": "clinic"},
+  "doctor_ocean": {"name": "Dr. Lindqvist", "skin": "doctor", "pos": [4878.5, 71, 733.5], "yaw": 0, "shop": "clinic"},
+  "doctor_ashfield": {"name": "Dr. Brandt", "skin": "doctor", "pos": [-287.5, 69, -1337.5], "yaw": 0, "shop": "clinic"}
+}

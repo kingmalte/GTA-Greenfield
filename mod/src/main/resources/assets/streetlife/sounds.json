@@ -1,0 +1,93 @@
+{
+  "engine": {
+    "subtitle": "subtitles.streetlife.engine",
+    "sounds": [
+      {
+        "name": "streetlife:engine"
+      }
+    ]
+  },
+  "siren": {
+    "subtitle": "subtitles.streetlife.siren",
+    "sounds": [
+      {
+        "name": "streetlife:siren",
+        "attenuation_distance": 64
+      }
+    ]
+  },
+  "horn": {
+    "subtitle": "subtitles.streetlife.horn",
+    "sounds": [
+      {
+        "name": "streetlife:horn",
+        "attenuation_distance": 40
+      }
+    ]
+  },
+  "cash": {
+    "subtitle": "subtitles.streetlife.cash",
+    "sounds": [
+      {
+        "name": "streetlife:cash"
+      }
+    ]
+  },
+  "wasted": {
+    "subtitle": "subtitles.streetlife.wasted",
+    "sounds": [
+      {
+        "name": "streetlife:wasted"
+      }
+    ]
+  },
+  "busted": {
+    "subtitle": "subtitles.streetlife.busted",
+    "sounds": [
+      {
+        "name": "streetlife:busted"
+      }
+    ]
+  },
+  "star": {
+    "subtitle": "subtitles.streetlife.star",
+    "sounds": [
+      {
+        "name": "streetlife:star"
+      }
+    ]
+  },
+  "clear": {
+    "subtitle": "subtitles.streetlife.clear",
+    "sounds": [
+      {
+        "name": "streetlife:clear"
+      }
+    ]
+  },
+  "crash": {
+    "subtitle": "subtitles.streetlife.crash",
+    "sounds": [
+      {
+        "name": "streetlife:crash",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "phone": {
+    "subtitle": "subtitles.streetlife.phone",
+    "sounds": [
+      {
+        "name": "streetlife:phone"
+      }
+    ]
+  },
+  "skid": {
+    "subtitle": "subtitles.streetlife.skid",
+    "sounds": [
+      {
+        "name": "streetlife:skid"
+      }
+    ]
+  }
+}

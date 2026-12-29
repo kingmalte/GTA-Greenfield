@@ -1,0 +1,38 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+
+[[mods]]
+modId = "streetlife"
+version = "${version}"
+displayName = "Greenfield Streetlife"
+authors = "kingmalte"
+description = '''GTA-style city life for the Greenfield map: wanted levels, police, cars and traffic, money, shops, a phone, and building blocks for story missions.'''
+
+[[dependencies.streetlife]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.200,)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.streetlife]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.streetlife]]
+modId = "tacz"
+type = "required"
+versionRange = "[1.2.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.streetlife]]
+modId = "storybound"
+type = "optional"
+versionRange = "[0.3.0,)"
+ordering = "AFTER"
+side = "BOTH"
