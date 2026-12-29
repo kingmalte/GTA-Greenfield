@@ -51,6 +51,7 @@ public final class Shops {
         if (!hand(player, s, o)) return;
         s.pay(o.price());
         player.playNotifySound(Registry.CASH.get(), SoundSource.PLAYERS, 0.7F, 1);
+        StoryBridge.fire(player, "streetlife:shopped/" + b.shop());
         StoryBridge.fire(player, "streetlife:bought/" + (o.id().isEmpty() ? o.type() : o.id().substring(o.id().indexOf(':') + 1)));
     }
 

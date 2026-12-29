@@ -30,7 +30,7 @@ import streetlife.police.Wanted;
 /**
  * Building blocks for missions. A story orders them with {@code /streetlife order ...}; each reports back with a
  * custom trigger: {@code streetlife:cleared/<tag>}, {@code entered/}, {@code delivered/}, {@code destroyed/},
- * {@code escaped/} and {@code held/<tag>}.
+ * {@code escaped/}, {@code held/} and {@code timeout/<tag>}.
  */
 public final class Missions {
     public static final String TAG = "streetlife_mission";
@@ -106,6 +106,10 @@ public final class Missions {
             SpawnOrder o = e.getValue();
             if (o.kind().equals("hold")) {
                 hold(level, w, tag, o);
+                continue;
+            }
+            if (o.kind().equals("timer")) {
+                timer(level, w, tag, o);
                 continue;
             }
             if (now % 10 != 0) continue;
@@ -184,13 +188,26 @@ public final class Missions {
         report(level, o.pos(), "held/" + tag);
     }
 
-    /** The hold or robbery the player is busy with, for the HUD. */
+    private static void timer(ServerLevel level, WorldState w, String tag, SpawnOrder o) {
+        int t = HOLD_TICKS.merge(tag, 1, Integer::sum);
+        if (t < o.left() * 20) return;
+        HOLD_TICKS.remove(tag);
+        w.orders.remove(tag);
+        w.setDirty();
+        for (ServerPlayer p : level.players()) StoryBridge.fire(p, "streetlife:timeout/" + tag);
+    }
+
+    /** The hold, timer or robbery the player is busy with, for the HUD. */
     public static @Nullable Progress progress(ServerPlayer player) {
         Robbery r = ROBBERIES.get(player);
         if (r != null) return new Progress("streetlife.hold.robbery", 1 - (r.until - player.level().getGameTime()) / 160F);
         WorldState w = WorldState.of(player.server);
         for (var e : w.orders.entrySet()) {
             SpawnOrder o = e.getValue();
+            if (o.kind().equals("timer")) {
+                int left = o.left() - HOLD_TICKS.getOrDefault(e.getKey(), 0) / 20;
+                return new Progress(o.what() + "|" + String.format("%d:%02d", left / 60, left % 60), left / (float) o.left());
+            }
             if (!o.kind().equals("hold") || player.position().subtract(o.pos()).horizontalDistanceSqr() > o.size() * o.size()) continue;
             return new Progress(o.what(), HOLD_TICKS.getOrDefault(e.getKey(), 0) / (o.left() * 20F));
         }

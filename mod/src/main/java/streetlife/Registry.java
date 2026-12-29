@@ -67,6 +67,8 @@ public final class Registry {
     public static final Supplier<SoundEvent> CRASH = sound("crash");
     public static final Supplier<SoundEvent> PHONE_RING = sound("phone");
     public static final Supplier<SoundEvent> SKID = sound("skid");
+    /** Played by stories when a job is done. */
+    public static final Supplier<SoundEvent> PASSED = sound("passed");
 
     public static final Supplier<AttachmentType<PlayerState>> PLAYER = ATTACHMENTS.register("player",
             () -> AttachmentType.builder(PlayerState::new).serialize(PlayerState.CODEC).copyOnDeath().build());

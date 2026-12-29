@@ -35,6 +35,11 @@ neoForge {
         client {
             client()
             gameDirectory = project.file('run/client')
+            // ./gradlew runClient -Ptour=<file> plays a script, see streetlife.test.client.Tour
+            if (project.hasProperty('tour')) {
+                systemProperty 'streetlife.tour', file(tour).absolutePath
+                programArguments.addAll '--quickPlaySingleplayer', 'greenfield', '--username', 'Tester', '--width', '1280', '--height', '720'
+            }
         }
         server {
             server()

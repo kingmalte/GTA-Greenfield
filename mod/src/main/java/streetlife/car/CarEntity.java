@@ -304,19 +304,29 @@ public class CarEntity extends Entity {
     private void measure() {
         Vec3 p = position();
         lastSpeed = measuredSpeed;
-        measuredSpeed = lastPos == null ? 0 : p.subtract(lastPos).horizontalDistance();
-        if (measuredSpeed > 4) measuredSpeed = 0; // a teleport
+        double now = lastPos == null ? 0 : p.subtract(lastPos).horizontalDistance();
+        if (now > 4) now = 0; // a teleport
         lastPos = p;
+        // A player's car moves on the server when packets arrive, so its speed there is an average.
+        boolean remote = !level().isClientSide && playerDriver() != null;
+        measuredSpeed = remote ? measuredSpeed * 0.7 + now * 0.3 : now;
+        double force = lastSpeed - now;
+        if (remote || force <= 0.38 || !isVehicle() || !isControlledByLocalInstance()) return;
+        if (level().isClientSide) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new streetlife.net.Net.Crash((float) force));
+        else crash((float) force);
+    }
+
+    /** The car hit something hard. */
+    public void crash(float force) {
+        if (crashCooldown > 0 || !(force > 0.3F)) return;
+        crashCooldown = 12;
+        force = Math.min(force, 2);
+        level().playSound(null, blockPosition(), Registry.CRASH.get(), SoundSource.NEUTRAL, 0.5F + force, 0.9F + random.nextFloat() * 0.2F);
+        damage(force * 16, getControllingPassenger());
     }
 
     private void serverTick(ServerLevel level) {
         if (crashCooldown > 0) crashCooldown--;
-        if (lastSpeed - measuredSpeed > 0.38 && crashCooldown == 0 && isVehicle()) {
-            crashCooldown = 12;
-            float force = (float) (lastSpeed - measuredSpeed);
-            level.playSound(null, blockPosition(), Registry.CRASH.get(), SoundSource.NEUTRAL, 0.5F + force, 0.9F + random.nextFloat() * 0.2F);
-            damage(force * 16, getControllingPassenger());
-        }
         if (measuredSpeed > 0.22) hitThings(level);
         float h = health();
         if (h < type().health * 0.35F && tickCount % 4 == 0) {

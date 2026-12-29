@@ -94,5 +94,16 @@
   "subtitles.streetlife.crash": "Blech kracht",
   "subtitles.streetlife.phone": "Handy klingelt",
   "subtitles.streetlife.skid": "Reifen quietschen",
-  "npc.streetlife.priest": "Pater Tobias"
+  "npc.streetlife.priest": "Pater Tobias",
+  "streetlife.hold.tap": "Verbindung wird abgehört",
+  "streetlife.hold.hack": "Zugriff läuft",
+  "streetlife.hold.vault": "Tresor wird aufgebohrt",
+  "streetlife.hold.cut": "Container wird aufgeschnitten",
+  "streetlife.hold.search": "Durchsuchen",
+  "streetlife.hold.upload": "Upload läuft",
+  "streetlife.timer": "Noch %s",
+  "streetlife.phone.jobs": "Aufträge",
+  "streetlife.phone.jobs.call": "Auftrag verwalten",
+  "streetlife.phone.jobs.detail": "Neu versuchen oder absagen",
+  "subtitles.streetlife.passed": "Auftrag erledigt"
 }

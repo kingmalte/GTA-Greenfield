@@ -12,7 +12,7 @@ import streetlife.data.PlayerState;
 import streetlife.net.Net;
 
 final class PhoneScreen extends ListScreen {
-    private enum App { MAP, TAXI, GARAGE, LAWYER }
+    private enum App { MAP, TAXI, GARAGE, JOBS, LAWYER }
 
     private static App app = App.MAP;
     private final Net.OpenPhone data;
@@ -24,7 +24,7 @@ final class PhoneScreen extends ListScreen {
 
     @Override
     protected void init() {
-        layout(190, 250, 62);
+        layout(214, 250, 62);
     }
 
     @Override
@@ -55,6 +55,7 @@ final class PhoneScreen extends ListScreen {
                 }
                 if (out.isEmpty()) out.add(new Row(ItemStack.EMPTY, -1, Component.translatable("streetlife.phone.garage.empty"), Component.translatable("streetlife.phone.garage.empty.detail"), "", false, () -> {}));
             }
+            case JOBS -> out.add(new Row(ItemStack.EMPTY, -1, Component.translatable("streetlife.phone.jobs.call"), Component.translatable("streetlife.phone.jobs.detail"), "", true, () -> call("job", "")));
             case LAWYER -> out.add(new Row(ItemStack.EMPTY, -1, Component.translatable("streetlife.phone.lawyer.call"), Component.translatable("streetlife.phone.lawyer.detail"),
                     data.lawyer() < 0 ? "—" : Hud.money(data.lawyer()), ClientNet.hud.stars() > 0, () -> call("lawyer", "")));
         }
@@ -92,12 +93,13 @@ final class PhoneScreen extends ListScreen {
             case MAP -> net.minecraft.world.item.Items.FILLED_MAP;
             case TAXI -> net.minecraft.world.item.Items.YELLOW_CONCRETE;
             case GARAGE -> streetlife.Registry.CAR_KEY.get();
+            case JOBS -> net.minecraft.world.item.Items.CLOCK;
             case LAWYER -> net.minecraft.world.item.Items.WRITABLE_BOOK;
         });
     }
 
     private int tabW() {
-        return (panelW - 12 - 3 * 3) / 4;
+        return (panelW - 12 - 4 * 3) / 5;
     }
 
     private int tabX(App a) {

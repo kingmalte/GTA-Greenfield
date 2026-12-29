@@ -94,5 +94,16 @@
   "subtitles.streetlife.crash": "Metal crunches",
   "subtitles.streetlife.phone": "Phone rings",
   "subtitles.streetlife.skid": "Tyres squeal",
-  "npc.streetlife.priest": "Father Tobias"
+  "npc.streetlife.priest": "Father Tobias",
+  "streetlife.hold.tap": "Tapping the line",
+  "streetlife.hold.hack": "Breaking in",
+  "streetlife.hold.vault": "Drilling the vault",
+  "streetlife.hold.cut": "Cutting the container open",
+  "streetlife.hold.search": "Searching",
+  "streetlife.hold.upload": "Uploading",
+  "streetlife.timer": "%s left",
+  "streetlife.phone.jobs": "Jobs",
+  "streetlife.phone.jobs.call": "Manage your job",
+  "streetlife.phone.jobs.detail": "Try again or call it off",
+  "subtitles.streetlife.passed": "Job done"
 }

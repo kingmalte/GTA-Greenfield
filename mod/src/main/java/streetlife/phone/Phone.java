@@ -69,6 +69,7 @@ public final class Phone {
                     say(player, "streetlife.phone.lawyer.done");
                 }
             }
+            case "job" -> streetlife.story.StoryBridge.fire(player, "streetlife:phone_job");
             default -> {}
         }
     }

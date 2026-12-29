@@ -89,5 +89,13 @@
         "name": "streetlife:skid"
       }
     ]
+  },
+  "passed": {
+    "subtitle": "subtitles.streetlife.passed",
+    "sounds": [
+      {
+        "name": "streetlife:passed"
+      }
+    ]
   }
 }

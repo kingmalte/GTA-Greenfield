@@ -10,11 +10,11 @@ import net.minecraft.world.phys.Vec3;
  * Something a mission wants at a place. It appears when a player comes near, and comes back after a restart
  * until it is done, so a story can order it while the place is still far away.
  *
- * @param kind   squad, car or hold
- * @param what   squad: gangster, cop, swat or civilian; car: the car type; hold: the text on the HUD
+ * @param kind   squad, car, hold or timer
+ * @param what   squad: gangster, cop, swat or civilian; car: the car type; hold and timer: the text on the HUD
  * @param skin   squad: skins to pick from, separated by commas
  * @param gun    squad and crew: the gun, "-" for none
- * @param left   squad: people still alive; hold: seconds
+ * @param left   squad: people still alive; hold and timer: seconds
  * @param size   squad: spread in blocks; hold and goal: radius
  * @param health squad: health of each, 0 for the usual
  * @param route  car: the route its crew drives
@@ -46,6 +46,10 @@ public record SpawnOrder(String kind, String what, String skin, String gun, int 
 
     public static SpawnOrder hold(String label, Vec3 pos, double radius, int seconds) {
         return new SpawnOrder("hold", label, "", "-", seconds, pos, 0, radius, 0, Optional.empty(), Optional.empty());
+    }
+
+    public static SpawnOrder timer(String label, int seconds) {
+        return new SpawnOrder("timer", label, "", "-", seconds, Vec3.ZERO, 0, 0, 0, Optional.empty(), Optional.empty());
     }
 
     public SpawnOrder withLeft(int n) {

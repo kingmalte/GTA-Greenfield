@@ -117,7 +117,8 @@ public final class StreetlifeCommand {
     /**
      * {@code order <tag> squad <who> <count> <gun> <skin> <pos> <spread> [health]},
      * {@code order <tag> car <type> <pos> <yaw>}, {@code order <tag> delivery <type> <pos> <yaw> <goal> <radius>},
-     * {@code order <tag> getaway <type> <route> <gun>}, {@code order <tag> hold <pos> <radius> <seconds> <label>}.
+     * {@code order <tag> getaway <type> <route> <gun>}, {@code order <tag> hold <pos> <radius> <seconds> <label>},
+     * {@code order <tag> timer <seconds> <label>}.
      */
     private static LiteralArgumentBuilder<CommandSourceStack> order() {
         var tag = argument("tag", StringArgumentType.word());
@@ -144,6 +145,8 @@ public final class StreetlifeCommand {
                 .then(argument("seconds", IntegerArgumentType.integer(1, 600)).then(argument("label", StringArgumentType.greedyString())
                         .executes(c -> put(c, SpawnOrder.hold(StringArgumentType.getString(c, "label"), Vec3Argument.getVec3(c, "pos"),
                                 DoubleArgumentType.getDouble(c, "radius"), IntegerArgumentType.getInteger(c, "seconds")))))))));
+        tag.then(literal("timer").then(argument("seconds", IntegerArgumentType.integer(1, 3600)).then(argument("label", StringArgumentType.greedyString())
+                .executes(c -> put(c, SpawnOrder.timer(StringArgumentType.getString(c, "label"), IntegerArgumentType.getInteger(c, "seconds")))))));
         return literal("order").then(tag);
     }
 

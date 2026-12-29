@@ -111,7 +111,18 @@ public final class Net {
         }
     }
 
-    /** {@code what}: taxi (a place id), garage (an index) or lawyer. */
+    /** The driver's own game saw the car stop dead; the server only sees packets, which come in bursts. */
+    public record Crash(float force) implements CustomPacketPayload {
+        static final Type<Crash> TYPE = new Type<>(Streetlife.id("crash"));
+        static final StreamCodec<ByteBuf, Crash> CODEC = ByteBufCodecs.FLOAT.map(Crash::new, Crash::force);
+
+        @Override
+        public Type<Crash> type() {
+            return TYPE;
+        }
+    }
+
+    /** {@code what}: taxi (a place id), garage (an index), lawyer or job. */
     public record PhoneCall(String what, String arg) implements CustomPacketPayload {
         static final Type<PhoneCall> TYPE = new Type<>(Streetlife.id("phone_call"));
         static final StreamCodec<ByteBuf, PhoneCall> CODEC = StreamCodec.composite(ByteBufCodecs.STRING_UTF8, PhoneCall::what, ByteBufCodecs.STRING_UTF8, PhoneCall::arg, PhoneCall::new);
@@ -133,6 +144,9 @@ public final class Net {
         r.playToClient(OpenPhone.TYPE, OpenPhone.CODEC, (p, c) -> ClientNet.phone(p));
         toServer(r, KeyPress.TYPE, KeyPress.CODEC, (p, c) -> press((ServerPlayer) c.player(), p.key));
         toServer(r, Buy.TYPE, Buy.CODEC, (p, c) -> Shops.buy((ServerPlayer) c.player(), p));
+        toServer(r, Crash.TYPE, Crash.CODEC, (p, c) -> {
+            if (c.player().getVehicle() instanceof CarEntity car && car.playerDriver() == c.player()) car.crash(p.force);
+        });
         toServer(r, PhoneCall.TYPE, PhoneCall.CODEC, (p, c) -> Phone.call((ServerPlayer) c.player(), p));
     }
 

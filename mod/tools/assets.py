@@ -68,6 +68,18 @@ class Skin:
 
     def save(self):
         self.im.save(path('textures', 'entity', 'person', self.name + '.png'))
+        if not self.name.startswith(('civ_', 'cop_', 'gang_', 'pier_', 'syndicate_', 'swat', 'guard', 'pilot')):
+            self.portrait()
+
+    def portrait(self):
+        """The face with the hat layer over it, for calls and the story's picture of who speaks."""
+        face = Image.new('RGBA', (10, 10), (38, 46, 58, 255))
+        for box, at in (((8, 8, 16, 16), (1, 1)), ((20, 20, 28, 21), (1, 9))):
+            part = self.im.crop(box)
+            face.paste(part, at, part)
+        hat = self.im.crop((40, 8, 48, 16))
+        face.paste(hat, (1, 1), hat)
+        face.resize((80, 80), Image.NEAREST).save(path('textures', 'portrait', self.name + '.png'))
 
 
 def person(name, skin='d9a47c', hair='3b2417', shirt='7a8a99', pants='2f3b52', shoes='2a2a2a', sleeves='long', cut='short', eyes='4a6b8a',
@@ -334,6 +346,13 @@ def sounds():
     write('busted', b)
     write('star', np.concatenate([bell((880, 1760), .11, 14), bell((1175, 2350), .4, 9)]))
     write('clear', np.concatenate([bell((1046, 2093), .12, 12), bell((784, 1568), .12, 12), bell((523, 1046), .5, 7)]))
+    # Job done: a short rising figure with a bass under it.
+    p = np.zeros(int(SR * 3.2))
+    for at, fr, d in ((0, (196, 392, 587), 5), (.16, (233, 466, 698), 5), (.32, (294, 587, 880), 5), (.56, (392, 784, 1175, 1568), 1.6)):
+        b = bell(fr, 2.6, d) + np.tanh(np.sin(2 * np.pi * fr[0] / 2 * t(2.6)) * 2) * np.exp(-t(2.6) * d) * .5
+        i = int(at * SR)
+        p[i:i + len(b)] += b[:len(p) - i]
+    write('passed', p)
     x = t(.9)
     k = low(noise(len(x), 8), 900) * np.exp(-x * 9) * 5 + band(noise(len(x), 9), 2500, 9000) * np.exp(-x * 5) * .7
     k += sum(np.sin(2 * np.pi * f * x) * np.exp(-x * 12) for f in (211, 347, 523, 911)) * .5
@@ -344,7 +363,7 @@ def sounds():
     x = t(.8)
     s = band(noise(len(x), 10), 700, 2600) * .8 + np.sin(2 * np.pi * (870 + 60 * np.sin(2 * np.pi * 13 * x)) * x) * .5
     write('skid', s * np.minimum(1, x * 30) * np.minimum(1, (.8 - x) * 5))
-    names = ['engine', 'siren', 'horn', 'cash', 'wasted', 'busted', 'star', 'clear', 'crash', 'phone', 'skid']
+    names = ['engine', 'siren', 'horn', 'cash', 'wasted', 'busted', 'star', 'clear', 'crash', 'phone', 'skid', 'passed']
     far = {'siren': 64, 'horn': 40, 'crash': 32}
     json.dump({n: {'subtitle': 'subtitles.streetlife.' + n, 'sounds': [{'name': 'streetlife:' + n, **({'attenuation_distance': far[n]} if n in far else {})}]} for n in names},
               open(path('sounds.json'), 'w'), indent=2)

@@ -41,10 +41,16 @@ final class Hud {
             if (h.stars() > 0) g.blit(on ? STAR : STAR_OFF, w - 8 - (i + 1) * 17, 25, 0, 0, 16, 16, 16, 16);
         }
         if (h.bust() > 0) bar(g, f, w - 93, 45, 85, Component.translatable("streetlife.hud.arrest"), h.bust(), 0xFF4C7DFF);
-        if (!h.label().isEmpty()) bar(g, f, w / 2 - 70, height - 84, 140, Component.translatableWithFallback(h.label(), h.label()), h.progress(), 0xFFF2B632);
+        if (!h.label().isEmpty()) bar(g, f, w / 2 - 70, height - 84, 140, label(h.label()), h.progress(), 0xFFF2B632);
         if (mc.player.getVehicle() instanceof CarEntity car) speedo(g, f, car, w, height);
         if (ClientNet.gps != null) gps(g, f, mc, height, delta.getGameTimeDeltaPartialTick(true));
         if (ClientNet.banner != null) banner(g, f, w, height, delta.getGameTimeDeltaPartialTick(true));
+    }
+
+    /** A text, or a text and what goes into it: {@code key|value}. */
+    private static Component label(String s) {
+        int cut = s.indexOf('|');
+        return cut < 0 ? Component.translatableWithFallback(s, s) : Component.translatable(s.substring(0, cut), s.substring(cut + 1));
     }
 
     static String money(long n) {
